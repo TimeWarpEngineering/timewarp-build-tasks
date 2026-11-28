@@ -33,6 +33,7 @@ Acceptance criteria:
   `source/Directory.Build.props` stayed `2.0.1-beta.2`.
 - Boy-scout: `vscode-window-icon` was a fixable warning (`.vscode/settings.json` missing).
   `ganda repo audit --fix` wrote that file. It is gitignored, so the commit has no settings change.
+- Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-28T22:43:32Z
 
 ## Results
 
