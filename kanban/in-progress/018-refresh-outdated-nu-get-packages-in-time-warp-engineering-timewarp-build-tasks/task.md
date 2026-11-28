@@ -34,6 +34,8 @@ Acceptance criteria:
 - Boy-scout: `vscode-window-icon` was a fixable warning (`.vscode/settings.json` missing).
   `ganda repo audit --fix` wrote that file. It is gitignored, so the commit has no settings change.
 - Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-28T22:43:32Z
+- Review oracle: claude (Opus 5.5, claude-opus-5-5), effort 1, roster general, round 1, turn cap 80, session not reported — disposition clean, 2026-11-29
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session dbb9392a-dc82-4d39-a843-a3454e7d9327, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-11-28T22:44:45Z
 
 ## Results
 
@@ -66,3 +68,27 @@ The dev CLI prints its help. Its restore uses `TimeWarp.Amuru` 3.0.0-beta.11,
 `TimeWarp.Amuru.Tools` 3.0.0-beta.11, `TimeWarp.Build.Tasks` 2.0.1-beta.2, and
 `TimeWarp.Terminal` 2.0.0-beta.3. `<Version>` in `source/Directory.Build.props` stays
 `2.0.1-beta.2`.
+
+### Review
+
+- Rounds: 1. Effort 1, roster `general`.
+- Final counts: bug 0, suggestion 0, nit 0 (0 open, 0 fixed, 0 wontfix).
+- Disposition: **clean**. No findings, no wontfix, no escalations.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`,
+  `review/disposition.md`.
+- The reviewer ran no gates and no targeted command. It relied on the recorded build, dev CLI
+  restore, and audit results above.
+
+## Learnings
+
+- Restatement imprecision (minor misread, no effect on the diff): the Goal says "The dev CLI is
+  the only consumer of these pins." That holds for `TimeWarp.Amuru`, `TimeWarp.Amuru.Tools`, and
+  `TimeWarp.Terminal`. `TimeWarp.Build.Tasks` is different. The root `Directory.Build.props` adds
+  it as a `PrivateAssets="all"` build-time reference to every project except the package project
+  itself, which removes it. It is still dev-only, because nothing ships with it as a dependency,
+  but the dev CLI is not its only consumer. The task's own wording ("this repo produces this
+  package") was accurate.
+
+## Review
+
+- Round 1: Done
