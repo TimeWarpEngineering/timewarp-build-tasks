@@ -23,6 +23,7 @@ Acceptance criteria:
 
 - Minted by ganda task wave run 20261128T201439Z-9785fe
 - Implementer: confirmed `<Version>` is already `2.0.1-beta.2` (`-beta.2`, not `+beta.2`). Latest GitHub release is `v2.0.1-beta.1`. No product file edited.
+- Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-28T20:21:11Z
 
 ## Results
 
