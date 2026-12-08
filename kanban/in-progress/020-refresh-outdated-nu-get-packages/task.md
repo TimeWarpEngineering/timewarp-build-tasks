@@ -12,6 +12,16 @@ Refresh the five outdated dev-only NuGet package pins reported by `ganda nuget o
 
 All five outdated packages are dev-only (`tools/dev-cli`). Do not change `<Version>` in `source/Directory.Build.props` (`2.0.1-beta.2`).
 
+## Goal (implementer restatement)
+
+Bump the five dev-only TimeWarp package pins (Nuru, Nuru.DevCli, Amuru, Amuru.Tools, Terminal) in
+`Directory.Packages.props` to the newest versions `ganda nuget outdated` reports, without touching
+the other pins or the product `<Version>` (2.0.1-beta.2).
+
+Acceptance: the dev CLI self-installs and runs with the new pins (any API breaks in `tools/dev-cli/`
+fixed), `./bin/dev build` is clean, and `ganda nuget outdated` reports 0 outdated packages.
+Audit is run by the host audit step, not this pass.
+
 ## Requirements
 
 - Update the five `PackageVersion` pins in `Directory.Packages.props` to the latest versions above (or any newer patch/prerelease reported by `ganda nuget outdated` at implementation time).
@@ -22,11 +32,11 @@ All five outdated packages are dev-only (`tools/dev-cli`). Do not change `<Versi
 
 ## Checklist
 
-- [ ] Bump the five outdated `PackageVersion` entries in `Directory.Packages.props`
-- [ ] Run `dotnet run --file tools/dev-cli/dev.cs -- self-install` and `./bin/dev --help`
-- [ ] Run `./bin/dev build` and confirm 0 warnings / 0 errors
-- [ ] Run `ganda nuget outdated` and confirm 0 outdated packages
-- [ ] Run `ganda repo audit` and record `## Results` / `### How to validate`
+- [x] Bump the five outdated `PackageVersion` entries in `Directory.Packages.props`
+- [x] Run `dotnet run --file tools/dev-cli/dev.cs -- self-install` and `./bin/dev --help`
+- [x] Run `./bin/dev build` and confirm 0 warnings / 0 errors
+- [x] Run `ganda nuget outdated` and confirm 0 outdated packages
+- [ ] Run `ganda repo audit` (host audit step) and record `## Results` / `### How to validate`
 
 ## Session
 
@@ -37,3 +47,28 @@ All five outdated packages are dev-only (`tools/dev-cli`). Do not change `<Versi
 
 - Checked via `ganda nuget outdated` on 2026-12-09 against `master` (`1834122`).
 - `Microsoft.Build.Framework` and `Microsoft.Build.Utilities.Core` remain pinned to `18.12.2` to match .NET SDK 11.0.100 (Task 010).
+
+## Results
+
+Bumps the five dev-only TimeWarp package pins in `Directory.Packages.props` used by `tools/dev-cli`:
+`TimeWarp.Nuru` and `TimeWarp.Nuru.DevCli` 4.0.0-beta.18 → 4.0.0-beta.21, `TimeWarp.Amuru` and
+`TimeWarp.Amuru.Tools` 3.0.0-beta.11 → 3.0.0-beta.12, and `TimeWarp.Terminal` 2.0.0-beta.3 → 2.0.0-beta.7.
+No API changes were needed in `tools/dev-cli/`. The other pins and the product `<Version>`
+(`2.0.1-beta.2`) are unchanged, so the shipped `TimeWarp.Build.Tasks` package is unaffected.
+
+### How to validate
+
+Gates run in this pass:
+
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` — succeeded (dev CLI published to `./bin`)
+- `./bin/dev --help` — exit 0, help renders
+- `./bin/dev build` — Build succeeded, 0 Warning(s), 0 Error(s)
+- `ganda nuget outdated` — "All packages are up to date!" (0 outdated)
+- Tests: none run; the change edits only package pins for the dev CLI and the `tests/` folder has no test file covering it. CI runs the full suite.
+- `./bin/dev deps check`: the dev CLI has no `deps` command; not run.
+- `ganda repo audit`: owned by the host audit step.
+
+Smoke: `dotnet run --file tools/dev-cli/dev.cs -- self-install && ./bin/dev --help && ./bin/dev build && ganda nuget outdated`
+
+Expect: the dev CLI installs and prints help, the build reports 0 warnings / 0 errors, and
+`ganda nuget outdated` reports all packages up to date.
