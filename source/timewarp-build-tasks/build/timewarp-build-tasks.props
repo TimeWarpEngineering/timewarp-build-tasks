@@ -6,10 +6,11 @@
              Condition="'$(MSBuildRuntimeType)' == 'Core'" />
 
   <!-- Automatically inject git metadata into all projects that reference this package -->
-  <!-- Can be disabled by setting TimeWarpEnableGitMetadata to false -->
+  <!-- Can be disabled by setting TimeWarpEnableGitMetadata to false. Skipped on IDE design-time
+       builds, which do not emit an assembly and would otherwise start git on every evaluation. -->
   <Target Name="TimeWarpSetGitMetadata"
           BeforeTargets="GetAssemblyAttributes;GenerateAssemblyInfo"
-          Condition="'$(TimeWarpEnableGitMetadata)' != 'false'">
+          Condition="'$(TimeWarpEnableGitMetadata)' != 'false' And '$(DesignTimeBuild)' != 'true'">
     <!-- Visual Studio and MSBuild.exe run MSBuild on .NET Framework, and older .NET SDKs run it on
          an older runtime. Neither can load a net11.0 task, so fail with one clear message instead
          of an obscure task-load error. -->
@@ -20,7 +21,9 @@
            Code="TWBT0001"
            Text="TimeWarp.Build.Tasks 2.x requires the .NET 11 SDK or later and must be built with the dotnet CLI (dotnet build). Visual Studio and MSBuild.exe (.NET Framework MSBuild) are not supported from 2.0.0; use TimeWarp.Build.Tasks 1.x for those, or set TimeWarpEnableGitMetadata=false. Current MSBuild: $(MSBuildRuntimeType) runtime $(_TimeWarpBuildTasksMSBuildRuntimeVersion), MSBuild $(MSBuildVersion)." />
 
-    <GitMetadataTask>
+    <!-- Run git in the project's directory so the metadata comes from the repository that
+         contains the project, not from wherever MSBuild was started. -->
+    <GitMetadataTask WorkingDirectory="$(MSBuildProjectDirectory)">
       <Output TaskParameter="CommitHash" PropertyName="CommitHash"/>
       <Output TaskParameter="CommitDate" PropertyName="CommitDate"/>
     </GitMetadataTask>

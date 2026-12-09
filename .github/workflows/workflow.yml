@@ -83,6 +83,13 @@ jobs:
         (github.event_name != 'workflow_dispatch' || inputs.mode != 'probe')
       run: dotnet build --configuration Release
 
+    - name: Test
+      # Pull requests run the tests inside dev workflow above.
+      if: >-
+        github.event_name != 'pull_request' &&
+        (github.event_name != 'workflow_dispatch' || inputs.mode != 'probe')
+      run: dotnet test --configuration Release --no-build
+
     - name: Upload artifacts
       # CI path only — release path publishes packages instead of re-uploading
       if: >-

@@ -97,6 +97,7 @@ public sealed class WorkflowCommand : ICommand<Unit>
     {
       int exitCode = await Shell.Builder(DevBin)
         .WithArguments(subcommand)
+        .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
         .RunAsync(Ct);
 
