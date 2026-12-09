@@ -21,3 +21,20 @@
   command and the reason. A full build, full test run, or audit is never that command
 - A missing or thin recorded result is a finding, not a reason to run the gates
 - Prior rounds are immutable; new work goes in `round-(N+1)/`
+
+## Budget (by-diff)
+
+- Lines changed: 685
+- Effort: 2
+- TCB hits: none
+- Roster axes: general
+- Turn cap: 120 (--max-turns; cursor uncapped)
+
+## Round 2
+
+**Date:** 2026-12-09
+**Host task:** kanban/in-progress/019-full-repository-implementation-review/
+**Diff scope:** `task/019-full-repository-implementation-review` vs `master` (the M1–M10 fix). Round-1 files stay frozen.
+**Effort:** 2 (general only, by-diff budget above)
+**Reviewer roster:** general
+**Session IDs:** general reviewer Grok `01a25862-b7b3-7f03-bd52-496b94e2a250`, ganda session `3208104`
