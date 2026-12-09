@@ -1,6 +1,6 @@
 #region Purpose
 // Proves GitMetadataTask reads the repository named by WorkingDirectory, formats the commit date
-// culture-invariantly, and falls back to "unknown" outside a git repository.
+// culture-invariantly, and outside a git repository reports an "unknown" hash and an empty commit date.
 #endregion
 
 #region Design
@@ -90,12 +90,20 @@ internal abstract class GitMetadataTask_Execute_Given_
   [Proves(typeof(GitMetadataTask), nameof(GitMetadataTask.Execute))]
   public static Task NonRepositoryWorkingDirectory_Should_Fall_Back_To_Unknown()
   {
-    (GitMetadataTask task, RecordingBuildEngine engine, bool result) = Run(NonRepositoryDirectory);
+    // A reused task instance may carry a date from an earlier run; the failure path must clear it.
+    RecordingBuildEngine engine = new();
+    GitMetadataTask task = new()
+    {
+      BuildEngine = engine,
+      WorkingDirectory = NonRepositoryDirectory,
+      CommitDate = ExpectedCommitDate
+    };
+
+    bool result = task.Execute();
 
     result.ShouldBeTrue();
     task.CommitHash.ShouldBe("unknown");
-    DateTime.TryParseExact(task.CommitDate, "yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)
-      .ShouldBeTrue(task.CommitDate);
+    task.CommitDate.ShouldBe(string.Empty);
     engine.Warnings.ShouldHaveSingleItem().ShouldContain("Failed to retrieve git metadata");
     return Task.CompletedTask;
   }
