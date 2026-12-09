@@ -91,7 +91,7 @@ Acceptance: build is clean under `TreatWarningsAsErrors`, the new tests pass, `r
 
 ## Results
 
-Fixes all ten round-1 review findings. `GitMetadataTask` now runs git in the consuming project's directory (new `WorkingDirectory` input, passed `$(MSBuildProjectDirectory)` by the packed props), parses and formats the commit time with the invariant culture, and drains stderr asynchronously so git cannot deadlock the pipe. The props skip IDE design-time builds. The nested `root = true` `.editorconfig` is gone, so the root rules govern the task project. A new Jaribu test project (`tests/timewarp-build-tasks-tests`, Microsoft Testing Platform via a new root `global.json`) is in the solution and runs under `dotnet test`, `dev test`, the PR `dev workflow`, and a new `Test` step in `workflow.yml`. It has 6 tests that run in about 0.3 s: metadata from a throwaway repo with a fixed commit time, the ISO date under `fi-FI` and `ar-SA`, the non-git fallback to `unknown`, and the packed `.nupkg` layout and props wiring. Removing the `WorkingDirectory` assignment or the invariant culture makes 4 of them fail. Cleanup: the `verify-samples` stub, the orphaned `tools/dev-cli/source/Directory.Build.props`, and `claude.md` are deleted; a short `AGENTS.md` keeps only the repo-specific invariants; dev CLI files get final newlines and `workflow` steps run in the repo root. `<Version>` is unchanged (2.0.1-beta.2). The `WorkingDirectory` and design-time changes alter consumer behavior, so they should ship in a later release task.
+Fixes all ten round-1 review findings. `GitMetadataTask` now runs git in the consuming project's directory (new `WorkingDirectory` input, passed `$(MSBuildProjectDirectory)` by the packed props), parses and formats the commit time with the invariant culture, and drains stderr asynchronously so git cannot deadlock the pipe. The props skip IDE design-time builds. The nested `root = true` `.editorconfig` is gone, so the root rules govern the task project. A new Jaribu test project (`tests/timewarp-build-tasks-tests`, Microsoft Testing Platform via a new root `global.json`) is in the solution and runs under `dotnet test`, `dev test`, the PR `dev workflow`, and a new `Test` step in `workflow.yml`. It has 6 tests that run in about 0.3 s: metadata from a throwaway repo with a fixed commit time, the ISO date under `fi-FI` and `ar-SA`, the non-git fallback to `unknown`, and the packed `.nupkg` layout and props wiring. Removing the `WorkingDirectory` assignment or the invariant culture makes 4 of them fail. Cleanup: the orphaned `tools/dev-cli/source/Directory.Build.props`, and `claude.md` are deleted; a short `AGENTS.md` keeps only the repo-specific invariants; dev CLI files get final newlines and `workflow` steps run in the repo root. The old `verify-samples` stub printed success without checking anything. The `dev-cli-capabilities` audit check requires that command, so it is back as an honest version: it reports that the repo has no `samples/` directory and exits 0, and it fails if a `samples/` directory is ever added. `<Version>` is unchanged (2.0.1-beta.2). The `WorkingDirectory` and design-time changes alter consumer behavior, so they should ship in a later release task.
 
 Gates:
 
@@ -101,6 +101,7 @@ Gates:
 - `dotnet test --configuration Release --no-build` (the new CI step, checks the `global.json` runner wiring): pass, 6/6
 - `./bin/dev deps check`: not run; this dev CLI has no `deps` command
 - `ganda repo audit` and the full `./bin/dev test`: left to the host audit step and CI
+- Audit fix pass (`dev-cli-capabilities`: missing `verify-samples`): `dotnet run --file tools/dev-cli/dev.cs -- self-install` pass; `./bin/dev build` pass; `./bin/dev verify-samples` pass (exit 0, "No samples to verify"); `./bin/dev --capabilities` lists `verify-samples`. No test file covers the dev CLI.
 
 Round 2 re-review is recorded under `review/round-2/` and `review/disposition.md` (clean, 0 open).
 
@@ -112,7 +113,7 @@ Smoke:
 dotnet run --file tools/dev-cli/dev.cs -- self-install
 ./bin/dev build
 ./bin/dev test
-./bin/dev --help   # no verify-samples
+./bin/dev verify-samples   # exit 0, no samples/ directory
 ```
 
 Expect:
@@ -120,7 +121,8 @@ Expect:
 - Build succeeds with no warnings.
 - `dev test` reports 6 passed, 0 failed (`GitMetadataTask_Execute_Given_` x4, `Package_Layout_Given_` x2).
 - `artifacts/packages/TimeWarp.Build.Tasks.2.0.1-beta.2.nupkg` contains `build/` and `buildTransitive/` `TimeWarp.Build.Tasks.props` and `net11.0/TimeWarp.Build.Tasks.dll`, and the props call `<GitMetadataTask WorkingDirectory="$(MSBuildProjectDirectory)">` under a condition that excludes `DesignTimeBuild`.
-- `claude.md`, `source/timewarp-build-tasks/.editorconfig`, `tools/dev-cli/source/`, and `verify-samples-command.cs` no longer exist; `AGENTS.md` does.
+- `claude.md`, `source/timewarp-build-tasks/.editorconfig`, and `tools/dev-cli/source/` no longer exist; `AGENTS.md` does.
+- `./bin/dev verify-samples` prints `No samples to verify: timewarp-build-tasks has no samples/ directory.` and exits 0; `./bin/dev --capabilities` lists `verify-samples`.
 
 ### Review disposition
 
