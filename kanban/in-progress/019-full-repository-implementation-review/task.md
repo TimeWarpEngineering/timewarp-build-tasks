@@ -67,7 +67,7 @@ Acceptance: build is clean under `TreatWarningsAsErrors`, the new tests pass, `r
 - [x] Merge Round 1 findings (`review/round-1/merged.md`)
 - [x] Fix M1–M10 per Requirements and update `review/round-1/merged.md`
 - [x] Re-run `self-install`, `./bin/dev build`, and the new tests (`ganda repo audit` and the full `dev test` run in the host audit step and CI)
-- [ ] Complete Round 2 re-review, record `review/disposition.md`, and write `## Results` / `### How to validate`
+- [x] Complete Round 2 re-review, record `review/disposition.md`, and write `## Results` / `### How to validate`
 
 ## Session
 
@@ -75,6 +75,12 @@ Acceptance: build is clean under `TreatWarningsAsErrors`, the new tests pass, `r
 - Orchestrator: Antigravity (`agy`) session `441c043c-58d4-4d4f-af1b-949af1e242f1` (2026-12-09)
 - Round 1 reviewer (`general`): Antigravity (`agy`) subagent `31832fdd-ad8c-45a0-bf68-1e60585a47c7` (2026-12-09)
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session ad4d3c4d-777f-4223-940b-4a3fea62407f, max-turns 500, Done — 2026-12-09T01:19:51Z
+- Round 2 reviewer (`general`): Grok session `01a25862-b7b3-7f03-bd52-496b94e2a250`, ganda session `3208104` (2026-12-09). Effort 2, roster general, turn cap 120.
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a25862-b7b3-7f03-bd52-496b94e2a250, max-turns 120, artifacts general.md, merged.md, disposition.md — 2026-12-09T01:28:00Z
+
+## Review
+
+- Round 2: Done
 
 ## Notes
 
@@ -96,7 +102,7 @@ Gates:
 - `./bin/dev deps check`: not run; this dev CLI has no `deps` command
 - `ganda repo audit` and the full `./bin/dev test`: left to the host audit step and CI
 
-Round 2 re-review and `review/disposition.md` belong to the walk's review node.
+Round 2 re-review is recorded under `review/round-2/` and `review/disposition.md` (clean, 0 open).
 
 ### How to validate
 
@@ -115,3 +121,15 @@ Expect:
 - `dev test` reports 6 passed, 0 failed (`GitMetadataTask_Execute_Given_` x4, `Package_Layout_Given_` x2).
 - `artifacts/packages/TimeWarp.Build.Tasks.2.0.1-beta.2.nupkg` contains `build/` and `buildTransitive/` `TimeWarp.Build.Tasks.props` and `net11.0/TimeWarp.Build.Tasks.dll`, and the props call `<GitMetadataTask WorkingDirectory="$(MSBuildProjectDirectory)">` under a condition that excludes `DesignTimeBuild`.
 - `claude.md`, `source/timewarp-build-tasks/.editorconfig`, `tools/dev-cli/source/`, and `verify-samples-command.cs` no longer exist; `AGENTS.md` does.
+
+### Review disposition
+
+Round 2 re-review (effort 2, roster `general`) is **clean**. Final counts: bug 0 open / 5 fixed / 0 wontfix, suggestion 0 / 3 / 0, nit 0 / 2 / 0. No new findings. No wontfix and no escalation.
+
+Paths: `review/review-framework.md`, `review/round-2/general.md`, `review/round-2/merged.md`, `review/disposition.md`. Round 1 stays in `review/round-1/`.
+
+The reviewer did not re-run `./bin/dev build`, `./bin/dev test`, or `ganda repo audit`. Those remain the recorded implementer results, the host audit node, and CI.
+
+## Learnings
+
+- Misread: the implementer restatement says the long `claude.md` is replaced by a minimal `agents.md`. The requirement accepts `AGENTS.md`, and uses `agents.md` only when `kebab-path-names` requires lowercase. The change follows the requirement: `AGENTS.md` is the file that landed.
