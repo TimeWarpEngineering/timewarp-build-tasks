@@ -31,14 +31,14 @@
 - Description: The repository has zero automated tests (`tests/` holds only `.gitkeep` and `timewarp-build-tasks.slnx:14` includes only the task project). `tools/dev-cli/endpoints/test-command.cs:58-62` runs `dotnet test --configuration Release` over zero test projects and exits 0 (`"Tests completed successfully!"`), and `.github/workflows/workflow.yml:80-84` only runs `dotnet build --configuration Release` on `push`, `release`, and `workflow_dispatch`. Neither `GitMetadataTask` nor the packed `.nupkg` (`build/` + `buildTransitive/` auto-import, `AssemblyMetadataAttribute` injection, `TWBT0001` guard) is verified automatically.
 - Suggestion: Add a test project under `tests/` (added to `timewarp-build-tasks.slnx` and executed by both `dev test` and CI) covering `GitMetadataTask` unit cases and a packed-package consumer integration test.
 - Source: general
-- Disposition notes:
+- Disposition notes: Owner direction (2026-12-09): keep tests fast and high-impact; validate the logic without slow or unnecessary test bloat.
 
 ### M4 — Severity: bug — Status: open
 - File: tools/dev-cli/endpoints/verify-samples-command.cs:22
 - Description: `VerifySamplesCommand.Handle` is an unimplemented `TODO` stub that unconditionally prints `"Samples verified successfully!"` and exits 0, while no `samples/` directory exists. (Silencing/no-op check.)
 - Suggestion: Either add a minimal consumer sample under `samples/` and implement real build/verification logic, or remove the dead `verify-samples` command until samples exist.
 - Source: general
-- Disposition notes:
+- Disposition notes: Owner direction (2026-12-09): samples do not make sense for this library; verified `verify-samples` is not part of `TimeWarp.Nuru.DevCli`, so remove `verify-samples-command.cs`.
 
 ### M5 — Severity: bug — Status: open
 - File: source/timewarp-build-tasks/.editorconfig:6
@@ -73,7 +73,7 @@
 - Description: `claude.md` has stale package metadata: line 112 lists `PackageVersion: 2.0.0` (actual property is `<Version>2.0.1-beta.2</Version>` in `source/Directory.Build.props:9`), line 64 references `--version 2.0.0`, and line 120 states symbol packages are generated as `.snupkg` even though `source/timewarp-build-tasks/timewarp-build-tasks.csproj:17` sets `<IncludeSymbols>false</IncludeSymbols>`.
 - Suggestion: Align `claude.md:64`, `claude.md:112`, and `claude.md:120` with `source/Directory.Build.props` and `timewarp-build-tasks.csproj`.
 - Source: general
-- Disposition notes:
+- Disposition notes: Owner direction (2026-12-09): replace bloated `claude.md` with a minimal `AGENTS.md` (or `agents.md` if audit requires lowercase) and delete `claude.md` since Claude Code 2.1.277+ (local 2.1.339) natively reads `AGENTS.md`. If `claude.md` is kept for any reason, it must contain only `@AGENTS.md`/`@agents.md`.
 
 ### M10 — Severity: nit — Status: open
 - File: tools/dev-cli/endpoints/build-command.cs:112
