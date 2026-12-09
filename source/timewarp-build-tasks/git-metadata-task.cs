@@ -35,7 +35,11 @@ public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
   /// <summary>
   /// Executes the task to retrieve git metadata.
   /// </summary>
-  /// <returns>Always true: a missing git or repository falls back to placeholder values.</returns>
+  /// <returns>
+  /// Always true. When git or the repository is missing, <see cref="CommitHash"/> is <c>unknown</c> and
+  /// <see cref="CommitDate"/> is empty. When the commit time cannot be parsed, the hash is kept and
+  /// <see cref="CommitDate"/> is empty. No placeholder date is written.
+  /// </returns>
   public override bool Execute()
   {
     try
@@ -52,7 +56,8 @@ public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
       else
       {
         Log.LogWarning($"Failed to parse git timestamp: {unixTimeString}");
-        CommitDate = DateTime.UtcNow.ToString(CommitDateFormat, CultureInfo.InvariantCulture);
+        // Assign rather than trust the initializer: a reused task instance may hold an earlier date.
+        CommitDate = string.Empty;
       }
 
       Log.LogMessage(MessageImportance.Low, $"Git metadata: Hash={CommitHash}, Date={CommitDate}");
@@ -60,9 +65,9 @@ public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
     }
     catch (Exception ex)
     {
-      Log.LogWarning($"Failed to retrieve git metadata: {ex.Message}. Using fallback values.");
+      Log.LogWarning($"Failed to retrieve git metadata: {ex.Message}");
       CommitHash = "unknown";
-      CommitDate = DateTime.UtcNow.ToString(CommitDateFormat, CultureInfo.InvariantCulture);
+      CommitDate = string.Empty;
       return true; // Don't fail the build if git is unavailable
     }
   }
