@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Jaribu on Microsoft Testing Platform; root global.json selects the MTP runner for dotnet test. -->
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <RootNamespace>TimeWarp.Build.Tasks.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TimeWarp.Jaribu.TestingPlatform" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="TimeWarp.Amuru" />
+    <!-- The task project keeps these PrivateAssets=all, so the tests reference them to load the task at run time. -->
+    <PackageReference Include="Microsoft.Build.Framework" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(SourceDirectory)timewarp-build-tasks/timewarp-build-tasks.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The package-layout tests read the .nupkg the task project packs on build (GeneratePackageOnBuild). -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>LocalNuGetFeed</_Parameter1>
+      <_Parameter2>$(LocalNuGetFeed)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>
