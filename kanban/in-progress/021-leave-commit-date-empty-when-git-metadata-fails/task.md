@@ -56,6 +56,8 @@ Gates:
 - `tests/timewarp-build-tasks-tests/git-metadata-task.execute.cs` — not a standalone runfile (it is part of `timewarp-build-tasks-tests.csproj`, no `#if !JARIBU_MULTI` guard), and `./bin/dev test` takes no file argument. Ran the built test host filtered to this class: `tests/timewarp-build-tasks-tests/bin/Release/net11.0/timewarp-build-tasks-tests --filter-class GitMetadataTask_Execute_Given_` — passed, 4/4 (repository, fi-FI, ar-SA, non-repository). CI runs the full suite.
 - `./bin/dev deps check` — not applicable (no package reference changed, and the dev CLI has no such command).
 
+Review disposition: clean. Round 1, effort 1, roster general (grok session `01a2588d-6eae-7392-88f8-2c3c47eec13d`). Counts: bug 0 open / 0 fixed / 0 wontfix, suggestion 0, nit 0. No wontfix and no escalation. The implementer restatement matches the original task; no misread. Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
+
 ### How to validate
 
 Smoke: `./bin/dev build`, then `tests/timewarp-build-tasks-tests/bin/Release/net11.0/timewarp-build-tasks-tests --filter-class GitMetadataTask_Execute_Given_`.
@@ -66,6 +68,12 @@ Expect: 4 tests pass. `NonRepositoryWorkingDirectory_Should_Fall_Back_To_Unknown
 
 - Created: 46361d7d-1263-47fc-933d-4588984a891a (2026-12-09)
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 5120760e-24af-413b-a3a0-7ff1d2bf72bd, max-turns 500, Done — 2026-12-09T02:06:30Z
+- Reviewer: grok session 01a2588d-6eae-7392-88f8-2c3c47eec13d (2026-12-09), effort 1, roster general, round 1, disposition clean
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a2588d-6eae-7392-88f8-2c3c47eec13d, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-12-09T02:09:33Z
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
