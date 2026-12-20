@@ -10,6 +10,10 @@
 - After the bump, build. Commit the bump, then for each new diagnostic id run `ganda repo fix <ID> --dry-run`; apply shipped code fixes with `ganda repo fix <ID>` and commit; hand-fix the rest (never name an id whose fix deletes text, e.g. TWA0053).
 - Edit Directory.Packages.props in this repo only.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 - Bumping only TimeWarp.Nuru and TimeWarp.Nuru.DevCli to 4.0.0-beta.26 broke the dev CLI restore with NU1605 (package downgrade, warning as error). Nuru 4.0.0-beta.26 depends on TimeWarp.Amuru >= 3.0.0-beta.15, TimeWarp.Terminal >= 2.0.0-beta.8 and TimeWarp.Build.Tasks >= 2.0.1-beta.3. Those central pins were raised to the floors Nuru needs. TimeWarp.Amuru.Tools moved with TimeWarp.Amuru to 3.0.0-beta.15.
@@ -42,6 +46,15 @@ Smoke:
 
 Expect: both commands succeed with no NU1605 or other warnings, and capabilities lists the dev endpoints. CI `dev test` passes on the PR.
 
+### Review
+
+Round 1 (general, effort 1) concluded clean. There were 0 bugs, 0 suggestions and 0 nits, with 0 open, fixed or wontfix findings. The goal matches the task. The cached Nuru manifest confirms the dependency minimums. Both MSBuild pins remain at 18.12.2. The recorded build and CLI self-install cover the refresh. Test execution remains with CI.
+
+See `review/review-framework.md`, `review/round-1/merged.md` and `review/round-1/verdict.json` for the host's review record.
+
 ## Session
 
+- Round 1 general review, effort 1, Codex session 01a293f3-79bf-7490-ab21-3b1b1039e355, uncapped. The inspect helper checked package references.
+
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session dce09fde-d00d-42e0-86d2-d8fea5772e1d, max-turns 500, Done — 2026-12-20T14:55:12Z
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-20T14:56:24Z
