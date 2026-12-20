@@ -41,3 +41,7 @@ Smoke:
 2. `./bin/dev --capabilities`
 
 Expect: both commands succeed with no NU1605 or other warnings, and capabilities lists the dev endpoints. CI `dev test` passes on the PR.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session dce09fde-d00d-42e0-86d2-d8fea5772e1d, max-turns 500, Done — 2026-12-20T14:55:12Z
