@@ -17,6 +17,7 @@
 ## Review
 
 - Round 1: Blocked — open M1
+- Fix pass 2 (M1): reran the Q4 classification probes in the claimed worktree from the root and source/, with fresh probe commits from a separate scratch worktree; Q5 under `### Migration evidence` now records the claimed worktree separately from the scratch probe worktree. Every decision matched P5 and Q4, with no conflict warning. No product file changed.
 
 ## Notes
 
@@ -53,7 +54,7 @@ Checks:
 - Q2 ran: git diff -M --stat origin/HEAD...HEAD: both files renamed at 100% (0 line change); the two one-line comment edits; otherwise only kanban/ (task.md, work.md)
 - Q3 n/a: no ganda.jsonc is tracked
 - Q4 ran: ttp classify from root and source/ in a scratch detached worktree at 995355a: same decisions as P5 (readme build, assets build, kanban skip, kanban push build); no conflict warning
-- Q5 ran: Q4 ran in a linked scratch worktree of the same repository from root and source/ with the P5 results; the clean-clone half is Q3, n/a with no ganda.jsonc
+- Q5 ran: Q4 in the claimed worktree itself (linked worktree `task-024-move-time-warp-tool-config-and-ganda-audit`, git-dir `timewarp-build-tasks.git/worktrees/task-024-…`, branch task/024-…, tree at 95de2b0 with `.tools/timewarp/dev-cli/dev.jsonc`), `DEV=<claim>/bin/dev`, from the root and from source/. Probe commits were made in a separate scratch detached worktree (/tmp/ttp-q5-scratch.xxEF/wt, removed afterwards), never on the task branch: base 95de2b0 to 7e46f1a (readme.md) pull_request "Build path changed: readme.md. Full build." decision: build; to 7548ed3 (assets/probe.txt) pull_request "Build path changed: assets/probe.txt. Full build." decision: build; to 8cf0ef1 (kanban/ only) pull_request "changes only declared non-build paths. Skipping build and test." decision: skip, and as push "Event push is not a pull request. Full build." decision: build. Root and source/ gave identical results, the same decisions as P5 and Q4; no `exist and differ` conflict warning, no `could not be read`; the claim stayed clean. The clean-clone half is Q3, n/a with no ganda.jsonc
 - Q6 ran: ganda repo audit --verbose passes; analyzer-suppressions 42, line-cap PASS, source-comments SKIP, region-annotations PASS, as P6 (only dev-audit moved from SKIP to PASS: the branch now changes build paths). Probe: `#pragma warning disable CA1822` appended to tools/dev-cli/endpoints/workflow-command.cs made analyzer-suppressions FAIL naming .tools/timewarp/ganda/audit/suppression-baseline.json; reverted, git status clean. No line-cap baseline, so no line-cap probe
 - Q7 ran: ttp classify 3628cfd..8c8192b (apply result only) as pull_request "Build path changed: .timewarp/dev.jsonc" decision: build, as push decision: build, from root and source/; 995355a to a probe changing only .tools/timewarp/ganda/audit/suppression-baseline.json as pull_request: "Build path changed: .tools/timewarp/ganda/audit/suppression-baseline.json" decision: build
 - Q8 ran: ttp triggers exit 0; workflow.yml push and pull_request run for every canonical path (no-filter); legacy decisions equal P8
@@ -66,6 +67,7 @@ Checks:
 - `./bin/dev build`: pass, 0 errors, 0 warnings
 - `tests/timewarp-build-tasks-tests/package.layout.cs` and `tests/timewarp-build-tasks-tests/git-metadata-task.execute.cs` (they cover the project whose comment changed): not standalone runfiles (no `#if !JARIBU_MULTI` guard), and `./bin/dev test` takes no files parameter, so CI runs them
 - `ganda repo audit --fix`: pass, 43 passed, 0 failed, 0 warnings; --fix changed no tracked file
+- Fix pass 2 (work.md only): `./bin/dev build` pass, 0 errors, 0 warnings; no test file touched or named; `ganda repo audit --fix` pass, 43 passed, 0 failed, 0 warnings, --fix changed no tracked file
 
 ### How to validate
 
