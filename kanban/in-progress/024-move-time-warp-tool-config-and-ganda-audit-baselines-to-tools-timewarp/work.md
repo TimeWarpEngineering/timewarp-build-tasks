@@ -77,3 +77,7 @@ Expect:
 - Two 100% renames and two one-line comment edits outside `kanban/`
 - The audit passes and `analyzer-suppressions` reports 42 suppressions, none above the baseline
 - On the pull request, CI runs its build jobs (the moved files are build paths)
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 2eb2865d-a727-4a35-b5d3-b63b7aebcb4d, max-turns 500, Done — 2026-12-21T08:46:41Z
