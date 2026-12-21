@@ -18,7 +18,7 @@
 
 - Round 1: Blocked — open M1
 - Fix pass 2 (M1): reran the Q4 classification probes in the claimed worktree from the root and source/, with fresh probe commits from a separate scratch worktree; Q5 under `### Migration evidence` now records the claimed worktree separately from the scratch probe worktree. Every decision matched P5 and Q4, with no conflict warning. No product file changed.
-
+- Round 2: Done
 ## Notes
 
 - Recheck: `.timewarp/dev.jsonc` and `.timewarp/suppression-baseline.json` are tracked, the other four legacy paths are absent; `.tools/` does not exist. The task needs the change.
@@ -90,7 +90,15 @@ General review (effort 1) requests a fix pass for M1. One bug is open, with zero
 
 See `review/review-framework.md`, `review/round-1/merged.md` and `review/round-1/verdict.json`.
 
+### Review round 2
+
+Clean after two rounds of general review at effort 1. M1 is fixed. Final counts are one fixed bug, zero open findings, zero suggestions, zero nits and zero exceptions. Q5 records identical decisions at the claim root and in `source/` with no conflict or read warnings. The three probe ranges each change only the stated path. The fix changed no product files.
+
+See `review/review-framework.md`, `review/round-2/merged.md` and `review/round-2/verdict.json`.
+
 ## Session
+
+- Round 2 general reviewer, Codex session 01a297cb-11a3-7750-8862-46a6bf2a870c, effort 1, uncapped. A read-only helper inspected the latest commit. The reviewer checked the full delta from c11a997.
 
 - Round 1 general reviewer, Codex session 01a297c8-7383-7423-a160-d0fdf7a52572, effort 1, uncapped. A read-only search helper checked path references.
 
