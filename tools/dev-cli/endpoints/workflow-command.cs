@@ -11,7 +11,7 @@
 // skips self-install, clean, build, and test and exits 0. Push, release, a
 // dispatch, and a local run always build. This repo's additions to the rule
 // (readme.md and assets/ are packed into the package) live in
-// .timewarp/dev.jsonc under pullRequestBuild; the rule itself is not copied
+// .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild; the rule itself is not copied
 // here. This scaffold does not pack, attest, or promote; workflow.yml runs the
 // push and release build and publish steps.
 #endregion
