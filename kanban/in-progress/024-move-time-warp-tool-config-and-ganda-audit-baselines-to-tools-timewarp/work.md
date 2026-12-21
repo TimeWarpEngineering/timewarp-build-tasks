@@ -14,6 +14,10 @@
 - Done when, on the merged default branch, `.timewarp/dev.jsonc`, `.timewarp/ganda.jsonc`, `.timewarp/suppression-baseline.json`, `.timewarp/line-cap-baseline.json`, `.timewarp/source-comments-baseline.json` and `.timewarp/region-annotations-baseline.json` are all missing.
 - Recheck first: test those conditions in the claimed worktree before changing anything.
 
+## Review
+
+- Round 1: Blocked — open M1
+
 ## Notes
 
 - Recheck: `.timewarp/dev.jsonc` and `.timewarp/suppression-baseline.json` are tracked, the other four legacy paths are absent; `.tools/` does not exist. The task needs the change.
@@ -78,6 +82,15 @@ Expect:
 - The audit passes and `analyzer-suppressions` reports 42 suppressions, none above the baseline
 - On the pull request, CI runs its build jobs (the moved files are build paths)
 
+### Review round 1
+
+General review (effort 1) requests a fix pass for M1. One bug is open, with zero suggestions, nits, fixed findings or exceptions. Q5 records the scratch worktree only. The claimed worktree still needs the root and nested DevCli checks. The two moves preserve blob IDs and modes, and both comment updates follow revision 2.
+
+See `review/review-framework.md`, `review/round-1/merged.md` and `review/round-1/verdict.json`.
+
 ## Session
 
+- Round 1 general reviewer, Codex session 01a297c8-7383-7423-a160-d0fdf7a52572, effort 1, uncapped. A read-only search helper checked path references.
+
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 2eb2865d-a727-4a35-b5d3-b63b7aebcb4d, max-turns 500, Done — 2026-12-21T08:46:41Z
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-21T08:48:07Z
