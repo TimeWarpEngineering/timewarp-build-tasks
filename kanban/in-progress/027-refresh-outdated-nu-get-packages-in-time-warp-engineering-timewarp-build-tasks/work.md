@@ -19,6 +19,7 @@
 
 Task 027, 2026-12-22. Refresh central package versions without a release.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-22T09:05:44Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 05dcb06e-613d-4532-84f4-9fc85a54edf6, max-turns 80, artifacts verdict.json — 2026-12-22T09:07:06Z
 
 ## Spec corrections
 
@@ -36,3 +37,17 @@ Updated Nuru and Nuru.DevCli to 4.0.0-beta.28, Amuru and Amuru.Tools to 3.0.0-be
 - Smoke with `./bin/dev build`. Expect both projects to compile and the task package to be created. Passed with zero warnings and zero errors. No new diagnostics required fixes.
 - No production or test source changed. The test project has no standalone Jaribu runfiles. CI runs the suite.
 - `ganda repo audit --fix` passed all 43 checks with zero warnings and no fixes.
+
+### Review
+
+Round 1 (general, effort 1): 0 bugs, 0 suggestions, 1 nit. Final counts: 0 open, 0 fixed, 1 wontfix. Disposition: accepted-exceptions.
+
+- M1 (nit, wontfix): the validation record names only `./bin/dev build`, which compiles the two solution projects. It does not record a dev CLI compile, although the dev CLI is the only consumer of the Nuru and Nuru.DevCli pins. Accepted because `bin/dev`, published at 16:05:26 on 2026-12-22 before the bump commit, embeds Nuru 4.0.0-beta.28, Amuru 3.0.0-beta.17 and Terminal 2.0.0-beta.10, and pull request CI compiles the dev CLI again. Whether that publish printed warnings is not recorded.
+
+The goal matches the task. Leaving both MSBuild pins at 18.12.2 is a correct, recorded deviation. The reviewer ran no gates. Test execution remains with CI.
+
+See `review/review-framework.md`, `review/round-1/merged.md` and `review/round-1/verdict.json` for the host's review record.
+
+## Review
+
+- Round 1: Done
