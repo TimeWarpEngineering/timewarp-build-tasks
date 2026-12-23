@@ -12,8 +12,8 @@ Package refresh task 028 parked because Microsoft.Build.Framework and Microsoft.
 
 ## Checklist
 
-- [ ] Add and verify the two exact ceilings.
-- [ ] Run validation and record results.
+- [x] Add and verify the two exact ceilings.
+- [x] Run validation and record results.
 
 ## Session
 

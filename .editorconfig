@@ -426,3 +426,6 @@ ci-code-coverage.severity = off
 # TimeWarp.SourceGenerators consumes TimeWarp.Build.Tasks, so taking it here makes a core-repo cycle.
 # Build Tasks sits at the top of the core build order with no core-repo dependencies (task 009).
 global-usings-analyzer.severity = off
+# The minimum supported .NET SDK 11.0.100 hosts MSBuild 18.12.2 and cannot load tasks
+# built against newer MSBuild assemblies (task 029).
+package-pin-currency.ceiling = Microsoft.Build.Framework=18.12.2, Microsoft.Build.Utilities.Core=18.12.2
