@@ -10,6 +10,7 @@ Cap MSBuild references at the minimum supported SDK
 ## Session
 
 - Implementation by Codex on 2026-12-23 in the task 029 worktree.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-23T00:58:17Z
 
 ## Results
 
