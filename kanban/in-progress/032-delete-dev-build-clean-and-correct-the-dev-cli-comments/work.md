@@ -8,6 +8,7 @@ Delete dev build --clean and correct the dev CLI comments
 ## Session
 
 2026-12-25 — Checked task 030 recommendation T2 and findings RR-dev-cli-01 and RR-dev-cli-03 against the current CLI and Ganda scaffold.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T15:25:51Z
 
 ## Results
 
