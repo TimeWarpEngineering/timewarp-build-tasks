@@ -47,11 +47,14 @@ CI now grants only read access to repository contents. The release job checks th
 
 ### Review
 
-- Round 1: effort 1, roster `general`, commit 60f1c8d. One open suggestion (M1), no bugs, no nits. Disposition pending the fix pass on M1.
-- M1: the Design region in `tools/dev-cli/endpoints/workflow-command.cs` still says `workflow.yml` runs a release build.
+- Round 1: effort 1, roster `general`, commit 60f1c8d. One open suggestion (M1), no bugs, no nits. M1 went to a fix pass.
+- M1: at round 1 the Design region in `tools/dev-cli/endpoints/workflow-command.cs` still said `workflow.yml` ran a release build.
 - The restatement matches the task. No misread.
-- Files: `review/review-framework.md`, `review/round-1/`.
+- Round 2: effort 1, roster `general`, commit ee91e44. M1 is fixed in 58b01d7. No new findings.
+- Final counts: 0 open, 1 fixed (suggestion), 0 wontfix. Disposition: `clean`.
+- Files: `review/review-framework.md`, `review/round-1/`, `review/round-2/`.
 
 ## Review
 
 - Round 1: Blocked — open M1
+- Round 2: Done
