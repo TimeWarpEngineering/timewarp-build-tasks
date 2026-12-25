@@ -10,6 +10,8 @@
     <PackageProjectUrl>https://github.com/TimeWarpEngineering/timewarp-build-tasks</PackageProjectUrl>
     <PackageIcon>logo.png</PackageIcon>
     <RepositoryUrl>https://github.com/TimeWarpEngineering/timewarp-build-tasks.git</RepositoryUrl>
+    <!-- NuGet needs this to include the branch in the nuspec repository element. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageLicenseExpression>Unlicense</PackageLicenseExpression>
@@ -19,21 +21,13 @@
     <PackageReadmeFile>readme.md</PackageReadmeFile>
   </PropertyGroup>
 
-  <PropertyGroup Label="Source Link Configuration">
-    <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <DebugType>portable</DebugType>
-  </PropertyGroup>
-
   <!-- MSBuild and NuGet behavior configuration -->
   <PropertyGroup Label="MSBuild/NuGet Configuration">
     <!-- Enable package generation on build -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 
     <!-- Output packages to our local feed directory -->
-    <PackageOutputPath>$(LocalNuGetFeed)</PackageOutputPath>
+    <PackageOutputPath>$(PackagesDirectory)</PackageOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

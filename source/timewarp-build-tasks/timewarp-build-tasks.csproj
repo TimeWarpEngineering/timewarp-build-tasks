@@ -13,9 +13,6 @@
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <DevelopmentDependency>true</DevelopmentDependency>
 
-    <!-- Disable symbol package for MSBuild task packages -->
-    <IncludeSymbols>false</IncludeSymbols>
-
     <GenerateDependencyFile>false</GenerateDependencyFile>
 
     <!-- RS0030: git-metadata-task runs git via ProcessStartInfo, which BannedSymbols.txt bans in favor of TimeWarp.Amuru. Amuru is deliberately not used here: this package supplies build tasks that other TimeWarp builds consume, so depending on Amuru could create an indirect circular dependency. The suppression is accepted in .tools/timewarp/ganda/audit/suppression-baseline.json. Task 006. -->

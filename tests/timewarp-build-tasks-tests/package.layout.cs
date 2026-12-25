@@ -54,7 +54,7 @@ internal abstract class Package_Layout_Given_
   {
     string feed = typeof(Package_Layout_Given_).Assembly
       .GetCustomAttributes<AssemblyMetadataAttribute>()
-      .Single(attribute => attribute.Key == "LocalNuGetFeed").Value!;
+      .Single(attribute => attribute.Key == "PackagesDirectory").Value!;
 
     FileInfo package = new DirectoryInfo(feed)
       .GetFiles("TimeWarp.Build.Tasks.*.nupkg")

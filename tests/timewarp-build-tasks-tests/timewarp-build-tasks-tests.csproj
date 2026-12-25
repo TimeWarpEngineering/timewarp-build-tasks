@@ -4,7 +4,6 @@
     <!-- Jaribu on Microsoft Testing Platform; root global.json selects the MTP runner for dotnet test. -->
     <OutputType>Exe</OutputType>
     <IsTestProject>true</IsTestProject>
-    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
     <RootNamespace>TimeWarp.Build.Tasks.Tests</RootNamespace>
   </PropertyGroup>
 
@@ -25,8 +24,8 @@
   <ItemGroup>
     <!-- The package-layout tests read the .nupkg the task project packs on build (GeneratePackageOnBuild). -->
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
-      <_Parameter1>LocalNuGetFeed</_Parameter1>
-      <_Parameter2>$(LocalNuGetFeed)</_Parameter2>
+      <_Parameter1>PackagesDirectory</_Parameter1>
+      <_Parameter2>$(PackagesDirectory)</_Parameter2>
     </AssemblyAttribute>
   </ItemGroup>
 

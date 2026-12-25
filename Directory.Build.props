@@ -1,22 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
   <Import Project="$(MSBuildThisFileDirectory)msbuild/repository.props" />
-  <!-- Custom path definitions for repository structure -->
-  <PropertyGroup Label="Custom Repository Variables">
-    <RepositoryName>timewarp-build-tasks</RepositoryName>
-    <RepositoryRoot>$(MSBuildThisFileDirectory)</RepositoryRoot>
-    <SourceDirectory>$(RepositoryRoot)source/</SourceDirectory>
-    <TestsDirectory>$(RepositoryRoot)tests/</TestsDirectory>
-    <SamplesDirectory>$(RepositoryRoot)samples/</SamplesDirectory>
-    <ArtifactsDirectory>$(RepositoryRoot)artifacts/</ArtifactsDirectory>
-    <SolutionFile>$(RepositoryRoot)timewarp-build-tasks.slnx</SolutionFile>
-    <LocalNuGetFeed>$(ArtifactsDirectory)packages/</LocalNuGetFeed>
-  </PropertyGroup>
 
   <!-- Common compile parameters -->
   <PropertyGroup Label="Project Defaults">
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <NoWarn>CS7035;NU1503;1503;1591</NoWarn>
+    <NoWarn>1503;1591</NoWarn>
     <Nullable>enable</Nullable>
     <TargetFramework>net11.0</TargetFramework>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
