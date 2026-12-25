@@ -10,7 +10,7 @@ using Microsoft.Build.Framework;
 
 internal sealed class RecordingBuildEngine : IBuildEngine
 {
-  public List<string> Warnings { get; } = [];
+  public List<BuildWarningEventArgs> Warnings { get; } = [];
 
   public List<string> Errors { get; } = [];
 
@@ -30,5 +30,5 @@ internal sealed class RecordingBuildEngine : IBuildEngine
 
   public void LogMessageEvent(BuildMessageEventArgs e) { }
 
-  public void LogWarningEvent(BuildWarningEventArgs e) => Warnings.Add(e.Message ?? string.Empty);
+  public void LogWarningEvent(BuildWarningEventArgs e) => Warnings.Add(e);
 }
