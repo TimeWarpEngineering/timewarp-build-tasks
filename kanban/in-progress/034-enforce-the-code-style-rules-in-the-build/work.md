@@ -10,6 +10,11 @@ Enforce the code style rules in the build
 
 2026-12-25 — Checked task 030 recommendation T7 and RR-ci-config-03. The root still sets TreatWarningsAsErrors and omits EnforceCodeStyleInBuild. Tests import the root defaults.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T15:44:13Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 31f6cd41-0421-4625-bae5-6cbf8e45fdde, max-turns 80, artifacts verdict.json — 2026-12-25T15:45:33Z
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
@@ -28,3 +33,10 @@ Enabled SDK code style enforcement in the root build defaults. Both the package 
 - `tests/timewarp-build-tasks-tests/package.layout.cs` compiled. No standalone `#if !JARIBU_MULTI` guard, so CI runs it.
 - `dotnet run --file tools/dev-cli/dev.cs -- self-install` passed after the spacing fixes. No tests reference `BuildCommand` or `TestCommand`.
 - `ganda repo audit --fix` passed after the CLI fixes with 43 checks passed, zero failures and zero warnings.
+
+### Review
+
+- Round 1: effort 1, roster `general`, commit d9afc52. Findings: 0 bug, 0 suggestion, 0 nit; 0 open.
+- The restatement matches the task. No misread.
+- The recorded results compile the tests but do not run them. The pull request CI run is the first test run of this change, so the last checklist item stays open until it is green.
+- Disposition: `clean`. Files: `review/review-framework.md`, `review/round-1/`.
