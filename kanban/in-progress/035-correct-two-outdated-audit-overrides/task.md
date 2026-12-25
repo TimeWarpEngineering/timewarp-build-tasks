@@ -10,7 +10,7 @@ An override in `.editorconfig` says this repository has no test project. It has 
 
 ## Checklist
 
-- [ ] Check that the Jaribu test runner accepts the coverage flags without another package. The review did not verify this. If it does not, record that and stop before the next step
+- [x] Check that the Jaribu test runner accepts the coverage flags without another package. The review did not verify this. If it does not, record that and stop before the next step
 - [ ] Delete the outdated override and run `ganda repo audit --fix`, which adds coverage collection to the workflow
 - [ ] Reword the other comment: the package, and the analyzers applied to every project, take no core-repo package. The dev CLI and the tests may
 - [ ] The audit and CI pass
