@@ -36,37 +36,27 @@ public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
   /// Executes the task to retrieve git metadata.
   /// </summary>
   /// <returns>
-  /// Always true. When git or the repository is missing, <see cref="CommitHash"/> is <c>unknown</c> and
-  /// <see cref="CommitDate"/> is empty. When the commit time cannot be parsed, the hash is kept and
-  /// <see cref="CommitDate"/> is empty. No placeholder date is written.
+  /// Always true. If git metadata is unavailable, both outputs are empty.
   /// </returns>
   public override bool Execute()
   {
     try
     {
-      CommitHash = RunGitCommand("rev-parse HEAD");
-
-      string unixTimeString = RunGitCommand("log -1 --format=%ct");
-
-      if (long.TryParse(unixTimeString, NumberStyles.Integer, CultureInfo.InvariantCulture, out long unixSeconds))
-      {
-        CommitDate = DateTimeOffset.FromUnixTimeSeconds(unixSeconds)
-          .ToString(CommitDateFormat, CultureInfo.InvariantCulture);
-      }
-      else
-      {
-        Log.LogWarning($"Failed to parse git timestamp: {unixTimeString}");
-        // Assign rather than trust the initializer: a reused task instance may hold an earlier date.
-        CommitDate = string.Empty;
-      }
+      string metadata = RunGitCommand("log -1 --no-show-signature --format=\"%H %ct\"");
+      int separator = metadata.IndexOf(' ');
+      CommitHash = metadata[..separator];
+      long unixSeconds = long.Parse(metadata.AsSpan(separator + 1), CultureInfo.InvariantCulture);
+      CommitDate = DateTimeOffset.FromUnixTimeSeconds(unixSeconds)
+        .ToString(CommitDateFormat, CultureInfo.InvariantCulture);
 
       Log.LogMessage(MessageImportance.Low, $"Git metadata: Hash={CommitHash}, Date={CommitDate}");
       return true;
     }
     catch (Exception ex)
     {
-      Log.LogWarning($"Failed to retrieve git metadata: {ex.Message}");
-      CommitHash = "unknown";
+      Log.LogWarning(null, "TWBT0002", null, null, 0, 0, 0, 0,
+        "Failed to retrieve git metadata: {0}", ex.Message.ReplaceLineEndings(" "));
+      CommitHash = string.Empty;
       CommitDate = string.Empty;
       return true; // Don't fail the build if git is unavailable
     }
@@ -88,6 +78,12 @@ public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
     if (!string.IsNullOrEmpty(WorkingDirectory))
     {
       processStartInfo.WorkingDirectory = WorkingDirectory;
+    }
+
+    // A build launched from a git hook may inherit a different repository.
+    foreach (string name in new[] { "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_PREFIX" })
+    {
+      processStartInfo.Environment.Remove(name);
     }
 
     using Process process = Process.Start(processStartInfo) ?? throw new InvalidOperationException("Failed to start git process");

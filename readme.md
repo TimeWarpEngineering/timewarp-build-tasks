@@ -67,7 +67,9 @@ on your existing reference, keeping the version you installed:
 
 ## Usage
 
-Once installed, git metadata is automatically injected into your assemblies during build. Access the metadata at runtime:
+Once installed, git metadata is automatically injected into your assemblies during build. If git cannot read the commit, the task logs warning `TWBT0002` and leaves both outputs empty. The build omits both metadata attributes.
+
+Access the metadata at runtime:
 
 ```csharp
 using System.Reflection;
