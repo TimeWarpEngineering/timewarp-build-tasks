@@ -14,10 +14,12 @@ Steven's answers and decisions on this review, from 2026-12-25. A recommendation
 | T2 | Filed as task 032 | 2026-12-25 |
 | T3 | Filed as timewarp-state task 187 | 2026-12-25 |
 | T4 | Filed as task 033 | 2026-12-25 |
+| T5 | Filed as task 037. The hash is left empty, which replaces the rule of 2026-12-09 | 2026-12-25 |
+| T6 | Filed as task 038 | 2026-12-25 |
 | T7 | Filed as task 034 | 2026-12-25 |
 | T8 | Filed as task 035 | 2026-12-25 |
 | T9 | Filed as timewarp-ganda task 932 | 2026-12-25 |
 | T10 | Filed as task 036 | 2026-12-25 |
 | T13 | Filed as timewarp-ganda task 933 | 2026-12-25 |
 
-Still open: T5 and T6 (T5 reverses two rules, one of which Steven confirmed on 2026-12-09), and T11 and T12 (shared build and test commands in TimeWarp.Nuru.DevCli).
+Still open: T11 and T12 (shared build and test commands in TimeWarp.Nuru.DevCli).
