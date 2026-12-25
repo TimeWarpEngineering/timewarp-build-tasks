@@ -20,6 +20,8 @@ Steven's answers and decisions on this review, from 2026-12-25. A recommendation
 | T8 | Filed as task 035 | 2026-12-25 |
 | T9 | Filed as timewarp-ganda task 932 | 2026-12-25 |
 | T10 | Filed as task 036 | 2026-12-25 |
+| T11 | Filed as timewarp-nuru task 645 | 2026-12-25 |
+| T12 | Filed as task 039 | 2026-12-25 |
 | T13 | Filed as timewarp-ganda task 933 | 2026-12-25 |
 
-Still open: T11 and T12 (shared build and test commands in TimeWarp.Nuru.DevCli).
+Every recommendation is decided and filed.
