@@ -13,6 +13,7 @@ Delete leftover build settings
 
 - 2026-12-25 — Implemented task 036 in the claimed worktree.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T16:14:29Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session bdead907-a836-4fe4-aaca-9dbeeb4ed521, max-turns 80, artifacts verdict.json — 2026-12-25T16:16:12Z
 
 ## Spec corrections
 
@@ -29,3 +30,14 @@ The package build and layout tests now use the shared `PackagesDirectory` path. 
 - Compare `unzip -p artifacts/packages/*.nupkg '*.nuspec' | grep '<repository '` before and after at the same HEAD. Expect identical type, URL, branch and commit. The final diff was empty.
 - `tests/timewarp-build-tasks-tests/package.layout.cs` has no standalone Jaribu guard. Ran `tests/timewarp-build-tasks-tests/bin/Release/net11.0/timewarp-build-tasks-tests --filter-class Package_Layout_Given_`. Both layout tests passed. CI runs the full suite.
 - `ganda repo audit --fix` passed all 44 checks with zero warnings.
+
+### Review disposition
+
+- Clean. One round, effort 1, roster `general`, reviewed at 1440d99. No findings (0 bug, 0 suggestion, 0 nit).
+- The `PublishRepositoryUrl` spec correction is right: `NuGet.Build.Tasks.Pack.targets:309` sets the branch only when that property is true.
+- The full test suite was not run locally. CI on the pull request covers it.
+- Files: `review/review-framework.md`, `review/round-1/`.
+
+## Review
+
+- Round 1: Done
