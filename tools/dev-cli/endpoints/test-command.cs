@@ -48,6 +48,7 @@ public sealed class TestCommand : ICommand<Unit>
         Environment.ExitCode = 1;
         return false;
       }
+
       RepoRoot = root;
       Terminal.WriteLine("Running test suite...");
       return true;

@@ -20,6 +20,7 @@
     <Nullable>enable</Nullable>
     <TargetFramework>net11.0</TargetFramework>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
 
     <!-- MSBuild and NuGet behavior configuration -->

@@ -6,9 +6,9 @@ The build does not enforce the style rules in `.editorconfig`, because `EnforceC
 
 ## Checklist
 
-- [ ] Set `EnforceCodeStyleInBuild` to `true` in the root `Directory.Build.props`
-- [ ] Fix what the build then reports. The number is unknown until the first build. Do not hide a rule to make the build pass
-- [ ] Decide whether to add Roslynator, and record the choice and reason in `work.md`. Without it the `RCS` lines in `.editorconfig` do nothing. The settings cleanup task needs this answer
+- [x] Set `EnforceCodeStyleInBuild` to `true` in the root `Directory.Build.props`
+- [x] Fix what the build then reports. The number is unknown until the first build. Do not hide a rule to make the build pass
+- [x] Decide whether to add Roslynator, and record the choice and reason in `work.md`. Without it the `RCS` lines in `.editorconfig` do nothing. The settings cleanup task needs this answer
 - [ ] Build, tests and audit pass
 
 ## Session
