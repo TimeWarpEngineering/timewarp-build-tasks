@@ -10,6 +10,7 @@ Test the MSBuild target that other repositories run
 ## Session
 
 2026-12-26 · Implementing task 038 after task 037. Read T6 and RR-tests-01.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T17:18:01Z
 
 ## Results
 
