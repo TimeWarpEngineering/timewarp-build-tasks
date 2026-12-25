@@ -8,10 +8,6 @@ Several build settings have no effect or repeat a value that is already set.
 
 - 034
 
-## Blocker
-
-The dev CLI part waits for timewarp-ganda task 932, which fixes the scaffold those lines came from.
-
 ## Checklist
 
 - [ ] Delete the "Source Link Configuration" group and what goes with it, as listed under RR-package-07
