@@ -2,6 +2,7 @@
 
 - Implementation: Codex (2026-12-25)
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T15:27:21Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 2dd3bb72-255c-402c-a2cd-3646345e37fe, max-turns 80, artifacts verdict.json — 2026-12-25T15:28:53Z
 
 ## Goal (implementer restatement)
 
@@ -33,3 +34,14 @@ CI now grants only read access to repository contents. The release job checks th
 - [Probe run](https://github.com/TimeWarpEngineering/timewarp-build-tasks/actions/runs/51806908474) passed OIDC login and skipped CI and publish.
 - On dcc022a the download step failed with no tested package after the probe. The [merge run](https://github.com/TimeWarpEngineering/timewarp-build-tasks/actions/runs/51806934622) then built, tested and uploaded the package, and the same download step succeeded.
 - PR permissions were checked in the workflow definition. The host opens the PR later. The first real release remains the end-to-end publishing check.
+
+### Review
+
+- Round 1: effort 1, roster `general`, commit 60f1c8d. One open suggestion (M1), no bugs, no nits. Disposition pending the fix pass on M1.
+- M1: the Design region in `tools/dev-cli/endpoints/workflow-command.cs` still says `workflow.yml` runs a release build.
+- The restatement matches the task. No misread.
+- Files: `review/review-framework.md`, `review/round-1/`.
+
+## Review
+
+- Round 1: Blocked — open M1
