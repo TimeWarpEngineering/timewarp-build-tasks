@@ -1,10 +1,10 @@
 # Repository review state
 
-- Phase: recommendations
-- Status: parked
-- Next action: Steven answers RR-package-01: should local builds across the org stop stamping commit metadata, and should this package or the ganda repo audit baseline own that rule? (Trade-off and recommendation: disposition.md, Escalated finding.) Then record the answer under the RR-package-01 row in disposition.md and set the phase to complete; every other unit is done.
+- Phase: complete
+- Status: active
+- Next action: none. Steven answered the open questions on 2026-12-25 (`decisions.md`). A person decides the remaining recommendations.
 - Snapshot: a72f06ca6 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / d5b723d8-8a8d-4a81-8455-753c54c0879d
+- Updated: 2026-12-25 by hand, session c83e423b-394b-4f0a-9583-af70dfdd65e9, to record the answers
 
 ## Budgets
 | Budget | Limit | Used |

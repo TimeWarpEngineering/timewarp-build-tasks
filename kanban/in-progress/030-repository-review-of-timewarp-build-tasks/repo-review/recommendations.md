@@ -8,6 +8,8 @@
 
 ## Left out
 
+> Steven answered on 2026-12-25: see [decisions.md](decisions.md).
+
 **RR-package-01** waits for Steven: should local builds across the org stop stamping commit metadata, and
 should this package or the `ganda repo audit` baseline own that rule? The trade-off and a recommendation
 are in `disposition.md`, **Escalated finding**. No task below depends on the answer.

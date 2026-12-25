@@ -1,12 +1,6 @@
-## Waiting on Steven
+## Decisions
 
-The review is finished except for one answer. None of its 13 candidate tasks waits for it. The details are in `repo-review/disposition.md` under "Escalated finding".
-
-1. **Should local builds in all org repos stop stamping the commit hash and date (RR-package-01)? If so, should this package or the `ganda repo audit` baseline own that rule?** Today every new commit makes each project that uses this package recompile. timewarp-ganda already stamps only in publish, pack and CI builds. The cost is that local builds would show no commit hash, for example in the version dialog of apps that use timewarp-state.
-   - Recommendation: first build one other repo twice with an empty commit in between, to see whether the cost matters. If it does, put the rule in this package, so that it has one owner.
-   - Depends on it: no other finding or task. If the answer is yes, it becomes a task of its own.
-
-After the answer is recorded in `disposition.md`, `ganda repo review --resume 030` can finish the review.
+Steven answered the open question on 2026-12-25. The answer is in `repo-review/decisions.md`. The recommendations are not decided yet.
 
 ## Notes
 

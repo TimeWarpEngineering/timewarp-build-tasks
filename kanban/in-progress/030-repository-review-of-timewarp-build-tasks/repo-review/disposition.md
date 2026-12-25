@@ -26,6 +26,8 @@ RR-ci-config-05, RR-package-04, and RR-dev-cli-04.
 
 ## Question for Steven
 
+> Steven answered on 2026-12-25: see [decisions.md](decisions.md).
+
 **RR-package-01:** should local builds across the org stop stamping commit metadata, and if so, should this
 package or the `ganda repo audit` baseline own that rule? The row below has the trade-off and a
 recommendation. Nothing else in this review waits for the answer.
