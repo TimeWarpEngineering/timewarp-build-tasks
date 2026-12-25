@@ -1,0 +1,30 @@
+## Session
+
+- Implementation: Codex (2026-12-25)
+
+## Goal (implementer restatement)
+
+- Split the release job out of CI and publish the tested package
+- Give the release its own job, with the permissions per job that `disposition.md` lists
+- Publish the package from the successful `push` or `mode=merge` run of the same commit, by the artifact rule in `disposition.md`. Fail when there is none
+- Add `paths-ignore: ['kanban/**']` to `push` only, not an allowlist. Leave `pull_request` without a filter: the one-workflow CI standard (ganda 655) needs every pull request to report a check
+- Replace the wrong reason in the comment on fetching history, and update the three action versions
+- A pull request run has no `id-token` permission
+- A `mode=probe` run passes
+The first real release is the full proof. Do not cut one for this task: that needs Steven's request.
+
+- Compare the tag with `<Version>`. Exclude pull request runs and expired artifacts.
+
+## Results
+
+CI now grants only read access to repository contents. The release job checks the tag against the source version and downloads the exact package from a successful push or merge dispatch at the same SHA. Only merge dispatches upload packages among manual runs. Kanban-only pushes skip CI, while every PR still reports a check.
+
+### How to validate
+
+- Smoke — Inspect the PR job permissions and run workflow.yml with mode=probe on the branch.
+- Expect — CI has contents read only. The probe exchanges OIDC credentials and skips download and publish.
+- Smoke — Run the download step against a green master push, a mismatched tag and a SHA without a CI package.
+- Expect — Only the matching tag and successful build supply a package. A missing or expired artifact requires mode=merge on that commit.
+- `./bin/dev build` passed with zero warnings and errors.
+- No test files or production types changed. Parsed the YAML and checked CI permissions and PR filters. The download script retrieved TimeWarp.Build.Tasks.2.0.1-beta.5 from a green master run and rejected v9.
+- The PowerShell step also rejected c395e26 while its push was still in progress. The first audit required PowerShell, so the step now uses the workflow default shell.

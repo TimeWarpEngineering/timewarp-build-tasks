@@ -6,11 +6,11 @@ One CI job serves pull requests and releases, so a pull request run also gets `i
 
 ## Checklist
 
-- [ ] Give the release its own job, with the permissions per job that `disposition.md` lists
-- [ ] Publish the package from the successful `push` or `mode=merge` run of the same commit, by the artifact rule in `disposition.md`. Fail when there is none
-- [ ] Add `paths-ignore: ['kanban/**']` to `push` only, not an allowlist. Leave `pull_request` without a filter: the one-workflow CI standard (ganda 655) needs every pull request to report a check
-- [ ] Replace the wrong reason in the comment on fetching history, and update the three action versions
-- [ ] A pull request run has no `id-token` permission
+- [x] Give the release its own job, with the permissions per job that `disposition.md` lists
+- [x] Publish the package from the successful `push` or `mode=merge` run of the same commit, by the artifact rule in `disposition.md`. Fail when there is none
+- [x] Add `paths-ignore: ['kanban/**']` to `push` only, not an allowlist. Leave `pull_request` without a filter: the one-workflow CI standard (ganda 655) needs every pull request to report a check
+- [x] Replace the wrong reason in the comment on fetching history, and update the three action versions
+- [x] A pull request run has no `id-token` permission
 - [ ] A `mode=probe` run passes
 
 The first real release is the full proof. Do not cut one for this task: that needs Steven's request.
