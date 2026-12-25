@@ -16,9 +16,6 @@ using System.Collections.Generic;
 
 internal abstract class GitMetadataTask_Execute_Given_
 {
-  private const string FixedCommitTime = "2020-01-02T08:04:05+05:00";
-  private const string ExpectedCommitDate = "2020-01-02T03:04:05";
-
   private static readonly Dictionary<string, string?> OriginalEnvironment = [];
   private static string OtherRepositoryDirectory = string.Empty;
   private static string RepositoryDirectory = string.Empty;
@@ -44,17 +41,8 @@ internal abstract class GitMetadataTask_Execute_Given_
 
     OtherRepositoryDirectory = Path.Combine(root, "other");
     Directory.CreateDirectory(OtherRepositoryDirectory);
-    await CreateRepositoryAsync(RepositoryDirectory, "fixture");
-    await CreateRepositoryAsync(OtherRepositoryDirectory, "other");
-    ExpectedCommitHash = (await GitAsync(RepositoryDirectory, "rev-parse", "HEAD")).Trim();
-  }
-
-  private static async Task CreateRepositoryAsync(string directory, string message)
-  {
-    await GitAsync(directory, "init", "--quiet");
-    await GitAsync(directory,
-      "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
-      "commit", "--allow-empty", "--quiet", "-m", message);
+    ExpectedCommitHash = await GitRepositoryFixture.CreateRepositoryAsync(RepositoryDirectory, "fixture");
+    await GitRepositoryFixture.CreateRepositoryAsync(OtherRepositoryDirectory, "other");
   }
 
   public static Task CleanUpOnce()
@@ -82,7 +70,7 @@ internal abstract class GitMetadataTask_Execute_Given_
 
     result.ShouldBeTrue();
     task.CommitHash.ShouldBe(ExpectedCommitHash);
-    task.CommitDate.ShouldBe(ExpectedCommitDate);
+    task.CommitDate.ShouldBe(GitRepositoryFixture.ExpectedCommitDate);
     engine.Warnings.ShouldBeEmpty();
     return Task.CompletedTask;
   }
@@ -114,7 +102,7 @@ internal abstract class GitMetadataTask_Execute_Given_
       (GitMetadataTask task, _, bool result) = Run(RepositoryDirectory);
 
       result.ShouldBeTrue();
-      task.CommitDate.ShouldBe(ExpectedCommitDate);
+      task.CommitDate.ShouldBe(GitRepositoryFixture.ExpectedCommitDate);
     }
     finally
     {
@@ -134,7 +122,7 @@ internal abstract class GitMetadataTask_Execute_Given_
       BuildEngine = engine,
       WorkingDirectory = NonRepositoryDirectory,
       CommitHash = ExpectedCommitHash,
-      CommitDate = ExpectedCommitDate
+      CommitDate = GitRepositoryFixture.ExpectedCommitDate
     };
 
     bool result = task.Execute();
@@ -158,22 +146,5 @@ internal abstract class GitMetadataTask_Execute_Given_
     bool result = task.Execute();
     engine.Errors.ShouldBeEmpty();
     return (task, engine, result);
-  }
-
-  private static async Task<string> GitAsync(string directory, params string[] arguments)
-  {
-    List<string> allArguments = ["-c", "core.hooksPath=/dev/null", .. arguments];
-    CommandOutput output = await Shell.Builder("git")
-      .WithArguments([.. allArguments])
-      .WithWorkingDirectory(directory)
-      .WithEnvironmentVariable("GIT_CONFIG_GLOBAL", "/dev/null")
-      .WithEnvironmentVariable("GIT_CONFIG_NOSYSTEM", "1")
-      .WithEnvironmentVariable("GIT_AUTHOR_DATE", "2020-01-01T12:00:00Z")
-      .WithEnvironmentVariable("GIT_COMMITTER_DATE", FixedCommitTime)
-      .WithNoValidation()
-      .CaptureAsync();
-
-    output.Success.ShouldBeTrue($"git {string.Join(' ', arguments)}: {output.Combined}");
-    return output.Stdout;
   }
 }

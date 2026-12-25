@@ -4,9 +4,9 @@
 #endregion
 
 #region Design
-// Reads the newest TimeWarp.Build.Tasks.*.nupkg in the local feed. The task project packs on every
-// build (GeneratePackageOnBuild) and this project references it, so the newest file is this build's.
-// Checking the archive is fast; a full consumer build would cost a restore and a second build.
+// Open the most recently modified package in the local feed. A restore-free project in a temporary
+// git repository imports its build assets. One MSBuild process runs the normal and two disabled
+// cases through GetAssemblyAttributes, the SDK hook that consumes the metadata.
 #endregion
 
 namespace TimeWarp.Build.Tasks.Tests;
@@ -38,16 +38,50 @@ internal abstract class Package_Layout_Given_
     return Task.CompletedTask;
   }
 
-  [KnownTautology("Reads the packed .nupkg; the subject is the pack output, not a production method.")]
-  public static Task PackedProps_Should_Pass_ProjectDirectory_And_Skip_DesignTimeBuilds()
+  [KnownTautology("Exercises the packed MSBuild target through its consumer import.")]
+  public static async Task PackedProps_Should_Emit_Git_Attributes_Unless_Disabled_Or_DesignTime()
   {
-    using ZipArchive archive = OpenNewestPackage();
-    string props = ReadEntry(archive, PropsEntry);
+    DirectoryInfo root = Directory.CreateTempSubdirectory();
+    try
+    {
+      string repository = root.CreateSubdirectory("consumer").FullName;
+      string hash = await GitRepositoryFixture.CreateRepositoryAsync(repository, "consumer");
+      using ZipArchive archive = OpenNewestPackage();
+      archive.ExtractToDirectory(root.FullName);
+      string project = Path.Combine(repository, "probe.proj");
+      await File.WriteAllTextAsync(project, """
+        <Project>
+          <Import Project="../build/TimeWarp.Build.Tasks.props" />
+          <Target Name="GetAssemblyAttributes" />
+          <Target Name="CheckDisabled" DependsOnTargets="GetAssemblyAttributes">
+            <Error Condition="'@(AssemblyAttribute)' != ''"
+                   Text="Unexpected attributes for TimeWarpEnableGitMetadata=$(TimeWarpEnableGitMetadata), DesignTimeBuild=$(DesignTimeBuild)" />
+          </Target>
+          <Target Name="Probe" DependsOnTargets="GetAssemblyAttributes">
+            <WriteLinesToFile File="attributes.txt" Overwrite="true"
+                              Lines="@(AssemblyAttribute->'%(Identity)|%(_Parameter1)|%(_Parameter2)')" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckDisabled" Properties="TimeWarpEnableGitMetadata=false" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckDisabled" Properties="DesignTimeBuild=true" />
+          </Target>
+        </Project>
+        """);
 
-    props.ShouldContain("<GitMetadataTask WorkingDirectory=\"$(MSBuildProjectDirectory)\">");
-    props.ShouldContain("'$(DesignTimeBuild)' != 'true'");
-    props.ShouldContain("'$(TimeWarpEnableGitMetadata)' != 'false'");
-    return Task.CompletedTask;
+      CommandOutput output = await DotNet.MsBuild(project)
+        .WithTarget("Probe")
+        .WithWorkingDirectory(root.FullName)
+        .WithNoValidation()
+        .CaptureAsync();
+
+      output.Success.ShouldBeTrue(output.Combined);
+      string[] attributes = await File.ReadAllLinesAsync(Path.Combine(repository, "attributes.txt"));
+      attributes.Length.ShouldBe(2);
+      attributes.ShouldContain($"System.Reflection.AssemblyMetadataAttribute|CommitHash|{hash}");
+      attributes.ShouldContain($"System.Reflection.AssemblyMetadataAttribute|CommitDate|{GitRepositoryFixture.ExpectedCommitDate}");
+    }
+    finally
+    {
+      root.Delete(recursive: true);
+    }
   }
 
   private static ZipArchive OpenNewestPackage()
