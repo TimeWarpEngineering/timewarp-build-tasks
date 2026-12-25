@@ -24,3 +24,11 @@ This package puts the commit hash and date into every build. Each new commit cha
 ## Notes
 
 Steven decided on 2026-12-25 to measure first, and to put the rule in this package if the cost matters. The limit of 5 seconds was chosen when this card was written. It comes from finding RR-package-01 of the repository review in task 030: read "Escalated finding" in `repo-review/disposition.md` there.
+
+## Resume note
+
+2026-12-25
+
+```text
+Other walks keep this machine busy. Compare build times by alternating the two variants over several runs and compare medians, so that load does not decide the result. Record the load average beside the numbers.
+```
