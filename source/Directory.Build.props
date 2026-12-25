@@ -16,6 +16,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageLicenseExpression>Unlicense</PackageLicenseExpression>
     <PackageReleaseNotes>
+      Local builds now omit CommitHash, CommitDate, the +sha version suffix and Source Link by default.
+      Local timewarp-state users see no hash or commit link. Publish, pack and CI retain commit metadata.
       For detailed release notes and changelog, please visit: https://github.com/TimeWarpEngineering/timewarp-build-tasks/releases
     </PackageReleaseNotes>
     <PackageReadmeFile>readme.md</PackageReadmeFile>

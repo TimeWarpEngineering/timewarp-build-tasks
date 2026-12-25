@@ -5,7 +5,7 @@
 
 #region Design
 // Open the most recently modified package in the local feed. A restore-free project in a temporary
-// git repository imports its build assets. One MSBuild process runs the normal and two disabled
+// git repository imports its build assets. One MSBuild process checks local, shipping and override
 // cases through GetAssemblyAttributes, the SDK hook that consumes the metadata.
 #endregion
 
@@ -39,7 +39,7 @@ internal abstract class Package_Layout_Given_
   }
 
   [KnownTautology("Exercises the packed MSBuild target through its consumer import.")]
-  public static async Task PackedProps_Should_Emit_Git_Attributes_Unless_Disabled_Or_DesignTime()
+  public static async Task PackedProps_Should_Default_To_Metadata_Only_For_Pack_Publish_And_CI()
   {
     DirectoryInfo root = Directory.CreateTempSubdirectory();
     try
@@ -51,17 +51,38 @@ internal abstract class Package_Layout_Given_
       string project = Path.Combine(repository, "probe.proj");
       await File.WriteAllTextAsync(project, """
         <Project>
+          <PropertyGroup>
+            <!-- Isolate the simulated builds from the test runner's environment. -->
+            <CI>false</CI>
+            <ContinuousIntegrationBuild>false</ContinuousIntegrationBuild>
+            <_IsPacking>false</_IsPacking>
+            <_IsPublishing>false</_IsPublishing>
+            <TimeWarpEnableGitMetadata />
+            <IncludeSourceRevisionInInformationalVersion />
+            <EnableSourceLink />
+          </PropertyGroup>
           <Import Project="../build/TimeWarp.Build.Tasks.props" />
           <Target Name="GetAssemblyAttributes" />
           <Target Name="CheckDisabled" DependsOnTargets="GetAssemblyAttributes">
-            <Error Condition="'@(AssemblyAttribute)' != ''"
-                   Text="Unexpected attributes for TimeWarpEnableGitMetadata=$(TimeWarpEnableGitMetadata), DesignTimeBuild=$(DesignTimeBuild)" />
+            <Error Condition="'@(AssemblyAttribute)' != ''" Text="Unexpected attributes for $(Case)" />
           </Target>
-          <Target Name="Probe" DependsOnTargets="GetAssemblyAttributes">
-            <WriteLinesToFile File="attributes.txt" Overwrite="true"
+          <Target Name="CheckEnabled" DependsOnTargets="GetAssemblyAttributes">
+            <Error Condition="'$(EnableSourceLink)' == 'false' Or '$(IncludeSourceRevisionInInformationalVersion)' == 'false'"
+                   Text="SDK metadata disabled for $(Case)" />
+            <WriteLinesToFile File="$(Case).txt" Overwrite="true"
                               Lines="@(AssemblyAttribute->'%(Identity)|%(_Parameter1)|%(_Parameter2)')" />
-            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckDisabled" Properties="TimeWarpEnableGitMetadata=false" />
-            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckDisabled" Properties="DesignTimeBuild=true" />
+          </Target>
+          <Target Name="Probe" DependsOnTargets="CheckDisabled">
+            <Error Condition="'$(EnableSourceLink)' != 'false' Or '$(IncludeSourceRevisionInInformationalVersion)' != 'false'"
+                   Text="Expected local SDK metadata to be disabled" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckEnabled" Properties="Case=pack;_IsPacking=true" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckEnabled" Properties="Case=publish;_IsPublishing=true" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckEnabled" Properties="Case=ci;CI=true" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckEnabled" Properties="Case=continuous;ContinuousIntegrationBuild=true" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckEnabled"
+                     Properties="Case=override;TimeWarpEnableGitMetadata=true;EnableSourceLink=true;IncludeSourceRevisionInInformationalVersion=true" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckDisabled" Properties="Case=disabled;CI=true;TimeWarpEnableGitMetadata=false" />
+            <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="CheckDisabled" Properties="Case=design;CI=true;DesignTimeBuild=true" />
           </Target>
         </Project>
         """);
@@ -73,10 +94,13 @@ internal abstract class Package_Layout_Given_
         .CaptureAsync();
 
       output.Success.ShouldBeTrue(output.Combined);
-      string[] attributes = await File.ReadAllLinesAsync(Path.Combine(repository, "attributes.txt"));
-      attributes.Length.ShouldBe(2);
-      attributes.ShouldContain($"System.Reflection.AssemblyMetadataAttribute|CommitHash|{hash}");
-      attributes.ShouldContain($"System.Reflection.AssemblyMetadataAttribute|CommitDate|{GitRepositoryFixture.ExpectedCommitDate}");
+      foreach (string scenario in new[] { "pack", "publish", "ci", "continuous", "override" })
+      {
+        string[] attributes = await File.ReadAllLinesAsync(Path.Combine(repository, $"{scenario}.txt"));
+        attributes.Length.ShouldBe(2);
+        attributes.ShouldContain($"System.Reflection.AssemblyMetadataAttribute|CommitHash|{hash}");
+        attributes.ShouldContain($"System.Reflection.AssemblyMetadataAttribute|CommitDate|{GitRepositoryFixture.ExpectedCommitDate}");
+      }
     }
     finally
     {
