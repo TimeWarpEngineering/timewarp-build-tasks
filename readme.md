@@ -1,6 +1,6 @@
 [![Stars](https://img.shields.io/github/stars/TimeWarpEngineering/timewarp-build-tasks?logo=github)](https://github.com/TimeWarpEngineering/timewarp-build-tasks)
 [![Forks](https://img.shields.io/github/forks/TimeWarpEngineering/timewarp-build-tasks)](https://github.com/TimeWarpEngineering/timewarp-build-tasks)
-[![License](https://img.shields.io/github/license/TimeWarpEngineering/timewarp-build-tasks.svg?style=flat-square&logo=github)](https://github.com/TimeWarpEngineering/timewarp-build-tasks/issues)
+[![License](https://img.shields.io/github/license/TimeWarpEngineering/timewarp-build-tasks.svg?style=flat-square&logo=github)](https://unlicense.org)
 [![Issues Open](https://img.shields.io/github/issues/TimeWarpEngineering/timewarp-build-tasks.svg?logo=github)](https://github.com/TimeWarpEngineering/timewarp-build-tasks/issues)
 
 [![nuget](https://img.shields.io/nuget/v/TimeWarp.Build.Tasks?logo=nuget)](https://www.nuget.org/packages/TimeWarp.Build.Tasks/)
@@ -29,7 +29,7 @@ If you find this project useful, please give it a star. Thanks!
 
 - **Automatic Git Metadata Injection** - Embeds commit hash and timestamp into assembly metadata
 - **Build-Time Only** - No runtime dependencies or performance impact
-- **Transitive Support** - Automatically applied to projects that reference packages using this library
+- **Transitive use is opt-in** - Package authors can enable metadata injection for their consumers.
 - **Configurable** - Can be disabled per-project with `TimeWarpEnableGitMetadata=false`
 - **Fallback Handling** - Gracefully handles non-git repositories without breaking builds
 
@@ -54,6 +54,16 @@ dotnet add package TimeWarp.Build.Tasks
 Check out the latest NuGet packages on the [TimeWarp Enterprises NuGet page](https://www.nuget.org/profiles/TimeWarp.Enterprises).
 
 * [TimeWarp.Build.Tasks](https://www.nuget.org/packages/TimeWarp.Build.Tasks/) [![nuget](https://img.shields.io/nuget/v/TimeWarp.Build.Tasks?logo=nuget)](https://www.nuget.org/packages/TimeWarp.Build.Tasks/)
+
+### Opting in to transitive use
+
+By default, `DevelopmentDependency` keeps the task private to the project that references it.
+To run the task in projects that consume your NuGet package, set `PrivateAssets="none"`
+on your existing reference, keeping the version you installed:
+
+```xml
+<PackageReference Include="TimeWarp.Build.Tasks" Version="2.0.0" PrivateAssets="none" />
+```
 
 ## Usage
 
@@ -82,10 +92,6 @@ To disable automatic git metadata injection for a specific project:
 </PropertyGroup>
 ```
 
-## Documentation
-
-See full [documentation](https://timewarpengineering.github.io/timewarp-build-tasks/).
-
 ## Unlicense
 
 [![License](https://img.shields.io/github/license/TimeWarpEngineering/timewarp-build-tasks.svg?style=flat-square&logo=github)](https://unlicense.org)
@@ -93,9 +99,7 @@ This project is licensed under the [Unlicense](https://unlicense.org).
 
 ## Contributing
 
-Your contributions are welcome! Before starting any work, please open a [discussion](https://github.com/TimeWarpEngineering/timewarp-build-tasks/discussions).
-
-Help with the [documentation](https://timewarpengineering.github.io/timewarp-build-tasks/) is also greatly appreciated.
+Your contributions are welcome! Before starting any work, please open an [issue](https://github.com/TimeWarpEngineering/timewarp-build-tasks/issues).
 
 ## Contact
 
