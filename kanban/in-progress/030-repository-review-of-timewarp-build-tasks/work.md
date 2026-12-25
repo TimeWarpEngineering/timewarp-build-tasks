@@ -1,6 +1,10 @@
 ## Decisions
 
-Steven answered the open question on 2026-12-25. The answer is in `repo-review/decisions.md`, with the nine recommendations he had filed that day. T5, T6, T11 and T12 are not decided yet.
+Steven answered the open question on 2026-12-25. The answer is in `repo-review/decisions.md`, with where each of the 13 recommendations was filed.
+
+## Results
+
+The review is complete, and Steven decided every recommendation on 2026-12-25. All 13 are filed as tasks. Tasks 031 to 036 and timewarp-ganda 932 are merged. The measurement for RR-package-01 is task 040.
 
 ## Notes
 

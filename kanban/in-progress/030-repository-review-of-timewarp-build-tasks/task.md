@@ -15,4 +15,4 @@ opens no pull request. Review state: `repo-review/state.md`.
 
 ## Checklist
 
-- [ ] The review reaches phase `complete` in `repo-review/state.md`
+- [x] The review reaches phase `complete` in `repo-review/state.md`
