@@ -7,7 +7,7 @@
     <Authors>Steven T. Cramer</Authors>
     <Product>TimeWarp.Build.Tasks</Product>
     <Version>2.0.1-beta.5</Version>
-    <PackageProjectUrl>https://timewarpengineering.github.io/timewarp-build-tasks/</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/TimeWarpEngineering/timewarp-build-tasks</PackageProjectUrl>
     <PackageIcon>logo.png</PackageIcon>
     <RepositoryUrl>https://github.com/TimeWarpEngineering/timewarp-build-tasks.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

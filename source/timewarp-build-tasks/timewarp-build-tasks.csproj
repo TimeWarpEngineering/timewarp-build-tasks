@@ -29,9 +29,9 @@
     <PackageReference Include="Microsoft.Build.Utilities.Core" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Package the task DLL in both build and buildTransitive folders -->
+  <!-- build serves direct references. DevelopmentDependency keeps the task private by default.
+       Keep the props and DLL in buildTransitive for package authors who opt in with PrivateAssets="none". -->
   <ItemGroup>
-    <!-- Package DLL in both build and buildTransitive -->
     <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="build/net11.0" />
     <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="buildTransitive/net11.0" />
 

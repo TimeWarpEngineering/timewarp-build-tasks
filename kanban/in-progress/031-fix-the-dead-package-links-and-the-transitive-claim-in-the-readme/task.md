@@ -6,10 +6,10 @@ The package's project URL and three readme links return 404. The readme also say
 
 ## Checklist
 
-- [ ] Point `PackageProjectUrl` in `source/Directory.Build.props` at the GitHub repository
-- [ ] In `readme.md`, delete the Documentation section and the dead sentence, send the support link to issues, and correct the license badge
-- [ ] Say in `readme.md` that transitive use is opt-in, show the `PrivateAssets="none"` line, and record the reason in `timewarp-build-tasks.csproj`
-- [ ] Every link in the readme and the project URL opens
+- [x] Point `PackageProjectUrl` in `source/Directory.Build.props` at the GitHub repository
+- [x] In `readme.md`, delete the Documentation section and the dead sentence, send the support link to issues, and correct the license badge
+- [x] Say in `readme.md` that transitive use is opt-in, show the `PrivateAssets="none"` line, and record the reason in `timewarp-build-tasks.csproj`
+- [x] Every link in the readme and the project URL opens
 
 Users see the change after the next release. This task does not cut one.
 
