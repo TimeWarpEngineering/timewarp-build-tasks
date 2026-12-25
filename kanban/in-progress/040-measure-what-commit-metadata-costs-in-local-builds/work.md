@@ -2,6 +2,8 @@
 
 - Implementation: task 040, 2026-12-26
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T18:09:36Z
+- Review oracle: round 1, axis `general`, reviewer (claude, model claude-opus-5-6), 2026-12-26
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session f95968dd-609b-4bba-b68e-d724f0ce1afa, max-turns 80, artifacts verdict.json — 2026-12-25T18:11:39Z
 
 ## Goal (implementer restatement)
 
@@ -50,3 +52,14 @@ An empty commit added 348.944 seconds to the median Architecture build and 3.616
 - `tests/timewarp-build-tasks-tests/package.layout.cs` has no standalone runfile guard. CI runs it in the suite. The compiled test executable `tests/timewarp-build-tasks-tests/bin/Release/net11.0/timewarp-build-tasks-tests --filter-class Package_Layout_Given_` passed both tests after fixing an invalid XML comment in the props.
 - SDK consumer smoke passed with the local 2.0.1-beta.5 package. `dotnet msbuild -restore -p:Configuration=Release` produced version 1.0.0 with neither attribute. `dotnet pack --no-restore`, `dotnet publish --no-restore` and Release MSBuild with `-p:CI=true` or `-p:ContinuousIntegrationBuild=true` each produced both attributes and 1.0.0 plus the exact HEAD suffix.
 - `ganda repo audit --fix` passed all 44 checks with zero warnings.
+
+### Review disposition
+
+- Round 1, effort 1, roster `general`, reviewed d5550e0874b4f0105b0f074560552dc9673d9a7c. Findings: 0 bug, 0 suggestion, 0 nit. Disposition: `clean`.
+- The goal restatement matches the task. No misread.
+- One targeted check of the skipped-compile claim, which the record above did not cover: a throwaway one-class project with the packed 2.0.1-beta.5 was built, given an empty commit and built again. MSBuild skipped `CoreCompile`, the assembly timestamp did not change, and no Source Link file was written.
+- Trail: `review/review-framework.md` and `review/round-1/` (written by the host).
+
+## Review
+
+- Round 1: Done
