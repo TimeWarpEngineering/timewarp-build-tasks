@@ -2,12 +2,12 @@
 
 ## Description
 
-[Brief description of the task]
+Wait for a TimeWarp.State release containing task 187 so its version dialog reads UTC correctly. Then mark the UTC commit timestamp explicitly.
 
 ## Checklist
 
-- [ ] Item 1
-- [ ] Item 2
+- [ ] Verify the release includes timewarp-state task 187. Append a literal Z to GitMetadataTask.CommitDate and update its documentation.
+- [ ] Update fixture expectations to 2020-01-02T03:04:05Z and verify failures still leave both outputs empty.
 
 ## Session
 
@@ -15,4 +15,4 @@
 
 ## Notes
 
-[Additional context]
+Deferred from task 037. See task 030, RR-package-04.
