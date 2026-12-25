@@ -9,6 +9,7 @@ Enforce the code style rules in the build
 ## Session
 
 2026-12-25 — Checked task 030 recommendation T7 and RR-ci-config-03. The root still sets TreatWarningsAsErrors and omits EnforceCodeStyleInBuild. Tests import the root defaults.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T15:44:13Z
 
 ## Notes
 
