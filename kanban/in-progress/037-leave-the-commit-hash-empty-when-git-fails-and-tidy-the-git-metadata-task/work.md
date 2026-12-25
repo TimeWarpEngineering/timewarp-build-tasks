@@ -15,6 +15,7 @@ Leave the commit hash empty when git fails and tidy the git metadata task
 2026-12-26 · Task 037 implementation in the claimed worktree.
 
 TimeWarp.State task 187 is still in to-do. Its latest prerelease was v12.0.0-beta.26. Published follow-up task 041 for RR-package-04 to avoid changing the version dialog's time display.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T17:09:28Z
 
 ## Results
 
