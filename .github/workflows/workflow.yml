@@ -1,18 +1,12 @@
 name: CI/CD
 
-# One-workflow CI standard (ganda 655): no paths / paths-ignore filter on
-# pull_request, so every pull request reports a CI check. A filtered workflow
-# never reports a status and a required check would stay pending. On a pull
-# request, dev workflow runs the shared PullRequestBuildClassifier
-# (TimeWarp.Nuru.DevCli) and skips build and test when the diff touches only
-# non-build paths (kanban, documentation, ...). Push and release keep the
-# dotnet build path below.
-
+# Every PR must report a check (ganda 655). dev workflow classifies the diff.
 on:
   pull_request:
     branches: [ master, 'feature/**']
   push:
     branches: [ master ]
+    paths-ignore: ['kanban/**']
   release:
     types: [published]
   workflow_dispatch:
@@ -36,41 +30,23 @@ defaults:
 
 jobs:
   ci:
+    if: >-
+      github.event_name == 'pull_request' || github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'merge')
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write  # Required for NuGet Trusted Publishing (OIDC)
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
-        fetch-depth: 0  # Full history for git metadata
+        fetch-depth: 0  # The PR classifier compares the head with its merge base.
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: '11.0.x'
-
-    - name: Validate break-glass confirmation
-      if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm != 'release'
-      run: |
-        echo "::error::mode=release requires confirm=release. Refusing break-glass publish."
-        exit 1
-
-    - name: NuGet login (OIDC Trusted Publishing)
-      if: >-
-        github.event_name == 'release' ||
-        (github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm == 'release') ||
-        (github.event_name == 'workflow_dispatch' && inputs.mode == 'probe')
-      id: nuget-login
-      uses: nuget/login@v1
-      with:
-        user: TimeWarp.Enterprises
-
-    - name: Trusted publishing probe result
-      if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
-      run: echo "Trusted publishing OK — OIDC exchange succeeded for this repo + workflow.yml. (A failure of the NuGet login step above means the policy is missing or misconfigured on NuGet.org.)"
 
     - name: Run CI pipeline (pull request)
       # dev workflow decides in C# whether this pull request needs build and test.
@@ -78,35 +54,86 @@ jobs:
       run: dotnet run --file tools/dev-cli/dev.cs -- workflow
 
     - name: Build
-      if: >-
-        github.event_name != 'pull_request' &&
-        (github.event_name != 'workflow_dispatch' || inputs.mode != 'probe')
+      if: github.event_name != 'pull_request'
       run: dotnet build --configuration Release
 
     - name: Test
-      # Pull requests run the tests inside dev workflow above.
-      if: >-
-        github.event_name != 'pull_request' &&
-        (github.event_name != 'workflow_dispatch' || inputs.mode != 'probe')
+      if: github.event_name != 'pull_request'
       run: dotnet test --configuration Release --no-build
 
     - name: Upload artifacts
-      # CI path only — release path publishes packages instead of re-uploading
-      if: >-
-        github.event_name == 'push' ||
-        github.event_name == 'pull_request' ||
-        (github.event_name == 'workflow_dispatch' && inputs.mode == 'merge')
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        # dev release (DevCli 4.0.0-beta.16+) looks for a Packages-* artifact on the green run.
         name: Packages-${{ github.run_number }}
         path: ./artifacts/packages/*.nupkg
-        # A pull request the classifier skips builds no packages.
-        if-no-files-found: warn
+        # The classifier can skip a PR build. Other CI runs must produce a package.
+        if-no-files-found: ${{ github.event_name == 'pull_request' && 'warn' || 'error' }}
+
+  release:
+    if: >-
+      github.event_name == 'release' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'release' || inputs.mode == 'probe'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+
+    steps:
+    - name: Validate break-glass confirmation
+      if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm != 'release'
+      run: |
+        echo "::error::mode=release requires confirm=release. Refusing break-glass publish."
+        exit 1
+
+    - name: Download tested package
+      if: inputs.mode != 'probe'
+      id: download
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        $repo = "repos/$env:GITHUB_REPOSITORY"
+        [xml]$props = gh api "$repo/contents/source/Directory.Build.props?ref=$env:GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' | Out-String
+        $version = $props.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
+        if (!$version -or ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -cne "v$version")) {
+          throw "Expected a package version and matching release tag v$version."
+        }
+
+        # Only mode=merge uploads on dispatch. PR artifacts are built from merge refs.
+        $runs = gh api --paginate "$repo/actions/workflows/workflow.yml/runs?head_sha=$env:GITHUB_SHA&status=success&per_page=100" --jq '.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | [.id, .run_number] | @tsv'
+        foreach ($run in $runs) {
+          $id, $number = $run -split "`t"
+          $name = "Packages-$number"
+          $artifact = gh api "$repo/actions/runs/$id/artifacts?name=$name" --jq '.artifacts[] | select(.expired == false) | .id'
+          if (!$artifact) { continue }
+          gh run download $id --repo $env:GITHUB_REPOSITORY --name $name --dir packages
+          $package = "packages/TimeWarp.Build.Tasks.$version.nupkg"
+          if (!(Test-Path -LiteralPath $package -PathType Leaf)) { throw "Missing $package in $name" }
+          "package=$package" >> $env:GITHUB_OUTPUT
+          exit 0
+        }
+        throw "No tested package for $env:GITHUB_SHA. Run mode=merge on that commit."
+
+    - name: Setup .NET
+      if: inputs.mode != 'probe'
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '11.0.x'
+
+    - name: NuGet login (OIDC Trusted Publishing)
+      id: nuget-login
+      uses: nuget/login@v1
+      with:
+        user: TimeWarp.Enterprises
+
+    - name: Trusted publishing probe result
+      if: inputs.mode == 'probe'
+      run: echo "Trusted publishing OK — OIDC exchange succeeded for this repo + workflow.yml."
 
     - name: Publish to NuGet
-      if: >-
-        github.event_name == 'release' ||
-        (github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm == 'release')
-      # Single line: the workflow default shell is pwsh, where bash "\" line continuations do not work.
-      run: dotnet nuget push artifacts/packages/*.nupkg --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      if: inputs.mode != 'probe'
+      env:
+        PACKAGE: ${{ steps.download.outputs.package }}
+        NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+      run: dotnet nuget push "$env:PACKAGE" --api-key "$env:NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

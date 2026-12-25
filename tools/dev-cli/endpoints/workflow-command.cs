@@ -8,12 +8,13 @@
 // The first step is the shared pull request build classifier from
 // TimeWarp.Nuru.DevCli (PullRequestBuildClassifier.DecideAsync, timewarp-nuru
 // 595). On a pull_request whose diff touches only declared non-build paths it
-// skips self-install, clean, build, and test and exits 0. Push, release, a
-// dispatch, and a local run always build. This repo's additions to the rule
+// skips self-install, clean, build, and test and exits 0. Outside pull requests, this
+// command always builds. This repo's additions to the rule
 // (readme.md and assets/ are packed into the package) live in
 // .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild; the rule itself is not copied
-// here. This scaffold does not pack, attest, or promote; workflow.yml runs the
-// push and release build and publish steps.
+// here. This scaffold does not pack, attest, or promote. In workflow.yml, CI
+// builds and tests pushes and mode=merge dispatches. The release job publishes
+// the package uploaded by a successful run of either kind at the same commit.
 #endregion
 
 namespace DevCli.Commands;
