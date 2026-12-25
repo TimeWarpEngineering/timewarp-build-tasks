@@ -10,9 +10,9 @@ The tests only look for text in the packed MSBuild files. Nothing proves that th
 
 ## Checklist
 
-- [ ] Replace the text match in `tests/timewarp-build-tasks-tests/package.layout.cs` with a test that imports the packed props and runs the target. Correct that file's Design region
-- [ ] Cover both attributes and the two off switches. Leave out `TWBT0001`, which needs an older SDK than CI installs
-- [ ] Build, tests and audit pass
+- [x] Replace the text match in `tests/timewarp-build-tasks-tests/package.layout.cs` with a test that imports the packed props and runs the target. Correct that file's Design region
+- [x] Cover both attributes and the two off switches. Leave out `TWBT0001`, which needs an older SDK than CI installs
+- [x] Build, tests and audit pass
 
 ## Constraints
 
