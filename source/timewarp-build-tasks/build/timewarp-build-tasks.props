@@ -5,7 +5,15 @@
              AssemblyFile="$(MSBuildThisFileDirectory)net11.0/TimeWarp.Build.Tasks.dll"
              Condition="'$(MSBuildRuntimeType)' == 'Core'" />
 
-  <!-- Automatically inject git metadata into all projects that reference this package -->
+  <!-- A commit alone changes all three compiler inputs. Keep the SDK defaults for
+       publish, pack and CI, including CI builds later packed without rebuilding. -->
+  <PropertyGroup Condition="'$(_IsPublishing)' != 'true' And '$(_IsPacking)' != 'true'
+                            And '$(CI)' != 'true' And '$(ContinuousIntegrationBuild)' != 'true'">
+    <TimeWarpEnableGitMetadata Condition="'$(TimeWarpEnableGitMetadata)' == ''">false</TimeWarpEnableGitMetadata>
+    <IncludeSourceRevisionInInformationalVersion Condition="'$(IncludeSourceRevisionInInformationalVersion)' == ''">false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink Condition="'$(EnableSourceLink)' == ''">false</EnableSourceLink>
+  </PropertyGroup>
+
   <!-- Can be disabled by setting TimeWarpEnableGitMetadata to false. Skipped on IDE design-time
        builds, which do not emit an assembly and would otherwise start git on every evaluation. -->
   <Target Name="TimeWarpSetGitMetadata"

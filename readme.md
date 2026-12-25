@@ -17,7 +17,7 @@
 
 # TimeWarp.Build.Tasks
 
-**TimeWarp.Build.Tasks** is an MSBuild tasks library that provides build-time automation for .NET projects. The library automatically injects git metadata (commit hash and timestamp) into your assemblies at build time, enabling better traceability and versioning in production deployments.
+**TimeWarp.Build.Tasks** is an MSBuild tasks library that provides build-time automation for .NET projects. The library automatically injects git metadata (commit hash and timestamp) into your assemblies during publish, pack and CI builds, enabling better traceability and versioning in production deployments.
 
 This build-time dependency integrates seamlessly into your build pipeline without adding runtime overhead, making it ideal for CI/CD workflows and production builds where tracking exact source versions is critical.
 
@@ -27,7 +27,7 @@ If you find this project useful, please give it a star. Thanks!
 
 ## Features
 
-- **Automatic Git Metadata Injection** - Embeds commit hash and timestamp into assembly metadata
+- **Automatic Git Metadata Injection** - Embeds the commit hash and timestamp on publish, pack and CI
 - **Build-Time Only** - No runtime dependencies or performance impact
 - **Transitive use is opt-in** - Package authors can enable metadata injection for their consumers.
 - **Configurable** - Can be disabled per-project with `TimeWarpEnableGitMetadata=false`
@@ -39,7 +39,7 @@ From **2.0.0** the task assembly targets `net11.0` only:
 
 - **.NET 11 SDK or later**, building with the `dotnet` CLI (`dotnet build`, `dotnet pack`, ...).
 - **Not supported:** Visual Studio and `MSBuild.exe` (.NET Framework MSBuild), and older .NET SDKs.
-  Under those hosts the package stops the build with error `TWBT0001` that names this requirement.
+  When metadata injection is enabled, the package stops the build with error `TWBT0001` that names this requirement.
   Use **TimeWarp.Build.Tasks 1.x** if you still build with them, or set
   `TimeWarpEnableGitMetadata=false` for those builds.
 
@@ -67,7 +67,28 @@ on your existing reference, keeping the version you installed:
 
 ## Usage
 
-Once installed, git metadata is automatically injected into your assemblies during build. If git cannot read the commit, the task logs warning `TWBT0002` and leaves both outputs empty. The build omits both metadata attributes.
+A local `dotnet build` omits the `CommitHash` and `CommitDate` assembly attributes,
+the SDK's `+<sha>` informational version suffix and the Source Link map by default.
+This lets unchanged projects skip compilation after a commit. Without the suffix,
+timewarp-state shows no hash or commit link.
+
+`dotnet publish`, `dotnet pack` and builds with `CI=true` or
+`ContinuousIntegrationBuild=true` keep metadata by default. A command with
+`--no-build` reuses the existing assembly, so build with a CI flag first if you
+need metadata in that artifact. Packages generated during an ordinary local
+build also use that build's assembly.
+
+To opt back in locally, set any of these properties independently in your project:
+
+```xml
+<PropertyGroup>
+  <TimeWarpEnableGitMetadata>true</TimeWarpEnableGitMetadata>
+  <IncludeSourceRevisionInInformationalVersion>true</IncludeSourceRevisionInInformationalVersion>
+  <EnableSourceLink>true</EnableSourceLink>
+</PropertyGroup>
+```
+
+If git cannot read the commit, the task logs warning `TWBT0002` and leaves both outputs empty. The build omits both metadata attributes.
 
 Access the metadata at runtime:
 
