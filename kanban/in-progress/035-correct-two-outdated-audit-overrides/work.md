@@ -1,6 +1,7 @@
 ## Session
 
 2026-12-25, task 035, implementer-codex.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-25T15:41:20Z
 
 ## Goal (implementer restatement)
 
@@ -23,3 +24,7 @@ The Jaribu test project rejects both coverage options with its current dependenc
 - Smoke — `./bin/dev build` passed with zero warnings and zero errors.
 - Smoke — `dotnet test --configuration Release --no-build --coverage --coverage-output-format cobertura --list-tests` exited 5 before discovery. No tests ran.
 - Expect — The runner reports unknown options for both flags and names the missing extension. Once the extension is available, repeat the probe and confirm discovery succeeds before changing the overrides.
+
+## Blocked
+
+2026-12-25: Add Microsoft.Testing.Extensions.CodeCoverage to the test project and confirm the coverage flags work before resuming task 035.
