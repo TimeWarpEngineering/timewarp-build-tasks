@@ -1,6 +1,6 @@
 ## Decisions
 
-Steven answered the open question on 2026-12-25. The answer is in `repo-review/decisions.md`. The recommendations are not decided yet.
+Steven answered the open question on 2026-12-25. The answer is in `repo-review/decisions.md`, with the nine recommendations he had filed that day. T5, T6, T11 and T12 are not decided yet.
 
 ## Notes
 
