@@ -2,14 +2,7 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
   <PropertyGroup>
-    <!-- TimeWarp.Nuru 4.0.0-beta.15, Amuru 3, and Terminal 2 ship net11.0 only. Pin the TFM
-         so a runfile built by an older default SDK fails clearly instead of on package restore. -->
-    <TargetFramework>net11.0</TargetFramework>
-
-    <!-- Suppress warnings that don't apply to CLI tools.
-         RCS1194 is none in the root .editorconfig. DevCli content is compiled
-         from the NuGet package, outside the repo, so that file does not apply. -->
-    <NoWarn>$(NoWarn);CA1031;CA1303;CA1508;CA1515;CA1849;CA2007;CA2016;CA2000;CA1034;CA5399;IDE0065;IL2026;IL2104;IL3050;IL3053;RCS1046;RCS1194</NoWarn>
+    <NoWarn>$(NoWarn);IDE0065;IL2026;IL2104;IL3050;IL3053</NoWarn>
 
     <!-- AOT Support -->
     <PublishAot>true</PublishAot>
