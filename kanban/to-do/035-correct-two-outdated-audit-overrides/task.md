@@ -2,17 +2,25 @@
 
 ## Description
 
-[Brief description of the task]
+An override in `.editorconfig` says this repository has no test project. It has one. The comment on another override does not say what the "no core-repo dependencies" rule covers.
+
+## Depends on
+
+- 033
 
 ## Checklist
 
-- [ ] Item 1
-- [ ] Item 2
+- [ ] Check that the Jaribu test runner accepts the coverage flags without another package. The review did not verify this. If it does not, record that and stop before the next step
+- [ ] Delete the outdated override and run `ganda repo audit --fix`, which adds coverage collection to the workflow
+- [ ] Reword the other comment: the package, and the analyzers applied to every project, take no core-repo package. The dev CLI and the tests may
+- [ ] The audit and CI pass
+
+It follows the workflow split because the audit fix edits the same file.
 
 ## Session
 
-- Created: 1880292 (2026-12-25)
+- Created: 7ef948fc-fb79-4fad-a956-513f8ad91c1d (2026-12-25), from CodeAlta session 01a2a7af-473b-7716-8c09-1d6a65247058
 
 ## Notes
 
-[Additional context]
+Steven approved filing this on 2026-12-25. It is recommendation T8 of the repository review in timewarp-build-tasks task 030. Read `repo-review/recommendations.md` and the findings RR-ci-config-04 and RR-ci-config-07 in `repo-review/disposition.md` there first: they hold the evidence and the exact fix. The review looked at the code of 2026-12-23, so check that each place still looks the same.
