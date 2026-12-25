@@ -8,7 +8,7 @@ One CI job serves pull requests and releases, so a pull request run also gets `i
 
 - [ ] Give the release its own job, with the permissions per job that `disposition.md` lists
 - [ ] Publish the package from the successful `push` or `mode=merge` run of the same commit, by the artifact rule in `disposition.md`. Fail when there is none
-- [ ] Filter runs with `paths-ignore`, not an allowlist
+- [ ] Add `paths-ignore: ['kanban/**']` to `push` only, not an allowlist. Leave `pull_request` without a filter: the one-workflow CI standard (ganda 655) needs every pull request to report a check
 - [ ] Replace the wrong reason in the comment on fetching history, and update the three action versions
 - [ ] A pull request run has no `id-token` permission
 - [ ] A `mode=probe` run passes
