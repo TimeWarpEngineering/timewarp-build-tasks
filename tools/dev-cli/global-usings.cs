@@ -16,7 +16,7 @@ global using System.Net.Http;
 global using System.Text.Json;
 
 global using TimeWarp.Nuru;
-// ICommand and Unit live in TimeWarp.Mediator as of Nuru 3.0.0-beta.79. See tools/dev-cli/dev.cs Design.
+// ICommand and Unit live in TimeWarp.Mediator as of Nuru 3.0.0-beta.79.
 global using TimeWarp.Mediator;
 global using TimeWarp.Amuru;
 global using TimeWarp.Terminal;

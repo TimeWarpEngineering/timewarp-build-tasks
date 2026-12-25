@@ -12,9 +12,6 @@ namespace DevCli.Commands;
 [NuruRoute("build", Description = "Build all projects in the repository")]
 public sealed class BuildCommand : ICommand<Unit>
 {
-  [Option("clean", "c", Description = "Clean before building")]
-  public bool Clean { get; set; }
-
   [Option("quiet", "q", Description = "Hide build output unless the command fails")]
   public bool Quiet { get; set; }
 
@@ -36,7 +33,6 @@ public sealed class BuildCommand : ICommand<Unit>
       Ct = ct;
 
       if (!FindRepoRoot()) return Unit.Value;
-      if (!await CleanAsync()) return Unit.Value;
       if (!await BuildAsync()) return Unit.Value;
 
       Terminal.WriteLine("\nBuild completed successfully!".Green());
@@ -55,19 +51,6 @@ public sealed class BuildCommand : ICommand<Unit>
       RepoRoot = root;
       Terminal.WriteLine($"Building repository at {RepoRoot}...");
       return true;
-    }
-
-    private async Task<bool> CleanAsync()
-    {
-      if (!Command.Clean) return true;
-
-      Terminal.WriteLine("\nCleaning before build...");
-      CommandResult command = DotNet.Clean()
-        .WithWorkingDirectory(RepoRoot)
-        .WithNoValidation()
-        .Build();
-
-      return await ExecuteAsync(command, "Clean failed!");
     }
 
     private async Task<bool> BuildAsync()
