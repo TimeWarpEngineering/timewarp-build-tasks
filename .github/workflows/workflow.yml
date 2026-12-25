@@ -59,7 +59,15 @@ jobs:
 
     - name: Test
       if: github.event_name != 'pull_request'
-      run: dotnet test --configuration Release --no-build
+      run: dotnet test --configuration Release --no-build --results-directory artifacts/coverage --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
+
+    - name: coverage
+      if: success() && (github.event_name != 'pull_request')
+      uses: actions/upload-artifact@v7
+      with:
+        name: coverage
+        path: artifacts/coverage
+        if-no-files-found: warn
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
