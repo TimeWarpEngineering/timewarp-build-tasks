@@ -24,3 +24,11 @@ It follows the workflow split because the audit fix edits the same file.
 ## Notes
 
 Steven approved filing this on 2026-12-25. It is recommendation T8 of the repository review in timewarp-build-tasks task 030. Read `repo-review/recommendations.md` and the findings RR-ci-config-04 and RR-ci-config-07 in `repo-review/disposition.md` there first: they hold the evidence and the exact fix. The review looked at the code of 2026-12-23, so check that each place still looks the same.
+
+## Resume note
+
+2026-12-25
+
+```text
+Resolved: add Microsoft.Testing.Extensions.CodeCoverage to the test project only, with its version in Directory.Packages.props. Nine other repositories of the organization already list it, including timewarp-jaribu and timewarp-multiavatar. Follow timewarp-multiavatar, whose workflow already collects coverage. The published package must not gain a dependency. Confirm that the coverage flags work, then go on with the rest of the checklist.
+```
