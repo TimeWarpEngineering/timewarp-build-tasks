@@ -6,11 +6,11 @@ This package puts the commit hash and date into every build. Each new commit cha
 
 ## Checklist
 
-- [ ] Take two repositories of ours, one small and one large, for example timewarp-terminal and timewarp-architecture. Work in temporary clones, never in their own checkouts
-- [ ] In each, build once. Then time a build with no change, and a build after an empty commit. Repeat each at least three times and record all times in `work.md`
-- [ ] **If the empty commit adds 5 seconds or more in either repository:** put the rule in this package, so that local builds leave the metadata out and publish, pack and CI keep it
+- [x] Take two repositories of ours, one small and one large, for example timewarp-terminal and timewarp-architecture. Work in temporary clones, never in their own checkouts
+- [x] In each, build once. Then time a build with no change, and a build after an empty commit. Repeat each at least three times and record all times in `work.md`
+- [x] **If the empty commit adds 5 seconds or more in either repository:** put the rule in this package, so that local builds leave the metadata out and publish, pack and CI keep it
 - [ ] **If it does not:** change nothing, and write the result down as the reason
-- [ ] If the rule is added: tests for a local build, a pack and a CI build, and the readme says what a local build contains
+- [x] If the rule is added: tests for a local build, a pack and a CI build, and the readme says what a local build contains
 
 ## Constraints
 
