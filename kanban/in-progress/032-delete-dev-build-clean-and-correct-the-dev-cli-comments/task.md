@@ -6,9 +6,9 @@
 
 ## Checklist
 
-- [ ] Delete the option, `CleanAsync` and its call in `tools/dev-cli/endpoints/build-command.cs`
-- [ ] Correct the comments in `tools/dev-cli/dev.cs` and `global-usings.cs`, and copy the two telemetry lines from the ganda scaffold
-- [ ] `dev build`, `dev clean` and `dev --capabilities` work, and no document mentions the option
+- [x] Delete the option, `CleanAsync` and its call in `tools/dev-cli/endpoints/build-command.cs`
+- [x] Correct the comments in `tools/dev-cli/dev.cs` and `global-usings.cs`, and copy the two telemetry lines from the ganda scaffold
+- [x] `dev build`, `dev clean` and `dev --capabilities` work, and no document mentions the option
 
 The matching change to the ganda scaffold is its own task. This one does not wait for it.
 
