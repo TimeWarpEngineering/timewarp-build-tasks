@@ -8,13 +8,13 @@ When a build cannot read the git commit, `CommitHash` becomes `"unknown"`, which
 
 Work in this order, because the later steps edit what the earlier ones leave:
 
-- [ ] Read both values with one `git log` call and delete the parse-failure branch (RR-package-06)
-- [ ] Leave `CommitHash` empty when git fails (RR-package-02). Update the documentation that names `unknown`
-- [ ] Give the remaining warning a `TWBT` code and put git's error on one line (RR-package-03)
-- [ ] End `CommitDate` with `Z` (RR-package-04), only if a timewarp-state release with its task 187 is out. Until then, its version dialog would show local time. If it is not out, leave this step out and file it as its own task
-- [ ] Remove the inherited git variables before starting git (RR-x-02)
-- [ ] In the tests, assert that no error is logged and use fixture dates that differ (RR-tests-02). Clear the git variables in `SetupOnce` (RR-tests-03). The RR-x-02 test sets `GIT_DIR` after that cleanup
-- [ ] Build, tests and audit pass
+- [x] Read both values with one `git log` call and delete the parse-failure branch (RR-package-06)
+- [x] Leave `CommitHash` empty when git fails (RR-package-02). Update the documentation that names `unknown`
+- [x] Give the remaining warning a `TWBT` code and put git's error on one line (RR-package-03)
+- [x] End `CommitDate` with `Z` (RR-package-04), only if a timewarp-state release with its task 187 is out. Until then, its version dialog would show local time. If it is not out, leave this step out and file it as its own task
+- [x] Remove the inherited git variables before starting git (RR-x-02)
+- [x] In the tests, assert that no error is logged and use fixture dates that differ (RR-tests-02). Clear the git variables in `SetupOnce` (RR-tests-03). The RR-x-02 test sets `GIT_DIR` after that cleanup
+- [x] Build, tests and audit pass
 
 ## Constraints
 
