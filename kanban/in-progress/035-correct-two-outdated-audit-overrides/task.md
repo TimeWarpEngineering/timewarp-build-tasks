@@ -11,8 +11,8 @@ An override in `.editorconfig` says this repository has no test project. It has 
 ## Checklist
 
 - [x] Check that the Jaribu test runner accepts the coverage flags without another package. The review did not verify this. If it does not, record that and stop before the next step
-- [ ] Delete the outdated override and run `ganda repo audit --fix`, which adds coverage collection to the workflow
-- [ ] Reword the other comment: the package, and the analyzers applied to every project, take no core-repo package. The dev CLI and the tests may
+- [x] Delete the outdated override and run `ganda repo audit --fix`, which adds coverage collection to the workflow
+- [x] Reword the other comment: the package, and the analyzers applied to every project, take no core-repo package. The dev CLI and the tests may
 - [ ] The audit and CI pass
 
 It follows the workflow split because the audit fix edits the same file.
@@ -24,3 +24,11 @@ It follows the workflow split because the audit fix edits the same file.
 ## Notes
 
 Steven approved filing this on 2026-12-25. It is recommendation T8 of the repository review in timewarp-build-tasks task 030. Read `repo-review/recommendations.md` and the findings RR-ci-config-04 and RR-ci-config-07 in `repo-review/disposition.md` there first: they hold the evidence and the exact fix. The review looked at the code of 2026-12-23, so check that each place still looks the same.
+
+## Resume note
+
+2026-12-25
+
+```text
+Resolved: add Microsoft.Testing.Extensions.CodeCoverage to the test project only, with its version in Directory.Packages.props. Nine other repositories of the organization already list it, including timewarp-jaribu and timewarp-multiavatar. Follow timewarp-multiavatar, whose workflow already collects coverage. The published package must not gain a dependency. Confirm that the coverage flags work, then go on with the rest of the checklist.
+```
