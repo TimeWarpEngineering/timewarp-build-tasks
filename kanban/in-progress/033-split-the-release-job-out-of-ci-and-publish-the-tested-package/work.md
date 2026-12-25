@@ -1,6 +1,7 @@
 ## Session
 
 - Implementation: Codex (2026-12-25)
+- Fix pass 2 (2026-12-25) — Address M1 by documenting which runs build the release package.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-25T15:27:21Z
 - Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 2dd3bb72-255c-402c-a2cd-3646345e37fe, max-turns 80, artifacts verdict.json — 2026-12-25T15:28:53Z
 
@@ -34,6 +35,14 @@ CI now grants only read access to repository contents. The release job checks th
 - [Probe run](https://github.com/TimeWarpEngineering/timewarp-build-tasks/actions/runs/51806908474) passed OIDC login and skipped CI and publish.
 - On dcc022a the download step failed with no tested package after the probe. The [merge run](https://github.com/TimeWarpEngineering/timewarp-build-tasks/actions/runs/51806934622) then built, tested and uploaded the package, and the same download step succeeded.
 - PR permissions were checked in the workflow definition. The host opens the PR later. The first real release remains the end-to-end publishing check.
+
+### Fix pass 2
+
+- Resolved M1 in the Design comment of `WorkflowCommand`. Checked the description against the CI and release jobs in `workflow.yml`.
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` succeeded.
+- `./bin/dev build` passed with zero warnings and errors.
+- No tests applied. Only comments changed, M1 named no test, and no tests reference `WorkflowCommand`.
+- `ganda repo audit --fix` passed with 42 checks passing, zero failures and one warning about the separate active task 031.
 
 ### Review
 
