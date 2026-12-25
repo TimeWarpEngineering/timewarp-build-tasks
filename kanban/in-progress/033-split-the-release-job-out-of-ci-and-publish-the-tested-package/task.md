@@ -11,7 +11,7 @@ One CI job serves pull requests and releases, so a pull request run also gets `i
 - [x] Add `paths-ignore: ['kanban/**']` to `push` only, not an allowlist. Leave `pull_request` without a filter: the one-workflow CI standard (ganda 655) needs every pull request to report a check
 - [x] Replace the wrong reason in the comment on fetching history, and update the three action versions
 - [x] A pull request run has no `id-token` permission
-- [ ] A `mode=probe` run passes
+- [x] A `mode=probe` run passes
 
 The first real release is the full proof. Do not cut one for this task: that needs Steven's request.
 

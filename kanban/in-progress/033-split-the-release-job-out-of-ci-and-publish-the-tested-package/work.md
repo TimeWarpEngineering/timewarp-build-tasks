@@ -28,3 +28,7 @@ CI now grants only read access to repository contents. The release job checks th
 - `./bin/dev build` passed with zero warnings and errors.
 - No test files or production types changed. Parsed the YAML and checked CI permissions and PR filters. The download script retrieved TimeWarp.Build.Tasks.2.0.1-beta.5 from a green master run and rejected v9.
 - The PowerShell step also rejected c395e26 while its push was still in progress. The first audit required PowerShell, so the step now uses the workflow default shell.
+- `ganda repo audit --fix` passed all 43 checks after conversion.
+- [Probe run](https://github.com/TimeWarpEngineering/timewarp-build-tasks/actions/runs/51806908474) passed OIDC login and skipped CI and publish.
+- On dcc022a the download step failed with no tested package after the probe. The [merge run](https://github.com/TimeWarpEngineering/timewarp-build-tasks/actions/runs/51806934622) then built, tested and uploaded the package, and the same download step succeeded.
+- PR permissions were checked in the workflow definition. The host opens the PR later. The first real release remains the end-to-end publishing check.
