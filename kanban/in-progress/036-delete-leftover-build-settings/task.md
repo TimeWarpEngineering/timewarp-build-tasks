@@ -10,12 +10,12 @@ Several build settings have no effect or repeat a value that is already set.
 
 ## Checklist
 
-- [ ] Delete the "Source Link Configuration" group and what goes with it, as listed under RR-package-07
-- [ ] Switch the two `LocalNuGetFeed` readers to `PackagesDirectory`, then delete the duplicated names in the root `Directory.Build.props`
-- [ ] Delete the dev CLI lines listed under RR-dev-cli-04. Keep `GenerateDocumentationFile`, `IDE0065` and the `IL` codes. Keep the `RCS` codes if Roslynator was added
-- [ ] Delete `TestingPlatformDotnetTestSupport`
-- [ ] Remove `CS7035`, `NU1503` and the ten `CA` codes only if a build without them passes
-- [ ] Build and tests pass, and the `repository` element of the nuspec is the same before and after
+- [x] Delete the "Source Link Configuration" group and what goes with it, as listed under RR-package-07
+- [x] Switch the two `LocalNuGetFeed` readers to `PackagesDirectory`, then delete the duplicated names in the root `Directory.Build.props`
+- [x] Delete the dev CLI lines listed under RR-dev-cli-04. Keep `GenerateDocumentationFile`, `IDE0065` and the `IL` codes. Keep the `RCS` codes if Roslynator was added
+- [x] Delete `TestingPlatformDotnetTestSupport`
+- [x] Remove `CS7035`, `NU1503` and the ten `CA` codes only if a build without them passes
+- [x] Build and tests pass, and the `repository` element of the nuspec is the same before and after
 
 ## Session
 
