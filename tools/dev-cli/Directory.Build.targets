@@ -1,0 +1,8 @@
+<Project>
+  <!-- NuGet defines the content directory after Directory.Build.props and only after restore. -->
+  <ItemGroup Condition="'$(NuruDevCliContentDirectory)' != ''">
+    <Compile Include="$(NuruDevCliContentDirectory)build/build-command.cs" />
+    <Compile Include="$(NuruDevCliContentDirectory)test/*.cs" />
+    <Compile Include="$(NuruDevCliContentDirectory)test-runners/dotnet-dev-test-runner.cs" />
+  </ItemGroup>
+</Project>
