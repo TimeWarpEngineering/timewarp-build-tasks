@@ -27,3 +27,11 @@ The Nuru change must also be in a released TimeWarp.Nuru.DevCli package.
 ## Notes
 
 Steven approved filing this on 2026-12-25. It is recommendation T12 of the repository review in task 030, finding RR-dev-cli-02.
+
+## Resume note
+
+2026-12-26
+
+```text
+The blocker is gone: TimeWarp.Nuru and TimeWarp.Nuru.DevCli 4.0.0-beta.31 are on nuget.org (released 2026-12-26) and contain task 644 (TRACEPARENT) and task 645 (shared build and test commands). Update to that version as part of this task.
+```
