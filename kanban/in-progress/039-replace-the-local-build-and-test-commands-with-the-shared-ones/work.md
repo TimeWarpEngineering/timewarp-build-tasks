@@ -2,6 +2,7 @@
 
 2026-12-26 · Implement task 039 in the claimed worktree.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T00:50:43Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 49888756-aa7d-479c-97c5-135ea9377ba7, max-turns 120, artifacts verdict.json, disposition.md — 2026-12-26T00:52:14Z
 
 ## Goal (implementer restatement)
 
@@ -32,3 +33,13 @@ Replaced the local build and test commands with TimeWarp.Nuru.DevCli 4.0.0-beta.
 - `./bin/dev test --filter-class TimeWarp.Build.Tasks.Tests.Package_Layout_Given_` passed both tests in tests/timewarp-build-tasks-tests/package.layout.cs. Expect exactly two tests. No tests directly reference the CLI types and the test project has no standalone runfile guard.
 - Expect the PR workflow to run the unfiltered suite and a push or merge dispatch to upload artifacts/coverage/coverage.cobertura.xml. Verified the workflow wiring locally. CI runs those steps.
 - `ganda repo audit --fix` passed all 44 checks with zero failures and warnings.
+
+### Review disposition
+
+- Round 1, effort 2, roster general: accepted-exceptions, 0 open. Counts: 1 nit wontfix (M1).
+- M1: the change also pins TimeWarp.Build.Tasks 2.0.1-beta.5 and bumps this package to 2.0.1-beta.6. File times show the recorded solution build ran before both edits. CI builds and tests the final tree before merge.
+- Files: [review-framework.md](review/review-framework.md), [disposition.md](review/disposition.md), and `review/round-1/merged.md`, which the host writes.
+
+## Review
+
+- Round 1: Done
