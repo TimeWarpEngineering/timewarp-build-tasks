@@ -14,11 +14,11 @@ The Nuru change must also be in a released TimeWarp.Nuru.DevCli package.
 
 ## Checklist
 
-- [ ] Update TimeWarp.Nuru.DevCli to the release that has the shared commands
-- [ ] Delete `build-command.cs` and `test-command.cs` from `tools/dev-cli/endpoints/`, and what only they used
-- [ ] `dev build` and `dev test` work, and one test class can be run alone
-- [ ] CI still builds, tests and collects coverage
-- [ ] Record in `work.md` what the next repository needs to know to switch
+- [x] Update TimeWarp.Nuru.DevCli to the release that has the shared commands
+- [x] Delete `build-command.cs` and `test-command.cs` from `tools/dev-cli/endpoints/`, and what only they used
+- [x] `dev build` and `dev test` work, and one test class can be run alone
+- [x] CI still builds, tests and collects coverage
+- [x] Record in `work.md` what the next repository needs to know to switch
 
 ## Session
 
