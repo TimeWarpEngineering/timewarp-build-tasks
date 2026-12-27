@@ -1,6 +1,7 @@
 ## Session
 
 - 2026-12-28, Codex implementer, task 042.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-27T20:14:29Z
 
 ## Goal (implementer restatement)
 
@@ -31,3 +32,7 @@ Updated TimeWarp.Amuru and TimeWarp.Amuru.Tools to 3.0.0-beta.19 and TimeWarp.Te
 
 - CS1061 at tools/dev-cli/endpoints/workflow-command.cs:81. DotNetRunBuilder no longer provides WithFile. Migrating the local call requires expanding the package-only scope unless Amuru restores compatibility.
 - CS1503 at TimeWarp.Nuru.DevCli 4.0.0-beta.31 content/any/build/build-command.cs:19. WithVerbosity now expects TimeWarp.Amuru.Verbosity and the package passes a string. The configured NuGet feed lists beta.31 as the latest DevCli version. A compatible DevCli release or restored Amuru compatibility is needed.
+
+## Blocked
+
+2026-12-27: A compatible TimeWarp.Nuru.DevCli release is needed for CS1503, plus permission to migrate the local WithFile call for CS1061, or an Amuru release restoring compatibility with both APIs.
