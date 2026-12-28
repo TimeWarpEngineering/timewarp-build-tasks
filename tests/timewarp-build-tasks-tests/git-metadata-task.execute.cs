@@ -61,7 +61,6 @@ internal abstract class GitMetadataTask_Execute_Given_
     return Task.CompletedTask;
   }
 
-  [Proves(typeof(GitMetadataTask), nameof(GitMetadataTask.Execute))]
   public static Task GitRepositoryWorkingDirectory_Should_Read_That_Repository() => AssertRepositoryMetadata();
 
   private static Task AssertRepositoryMetadata()
@@ -75,7 +74,6 @@ internal abstract class GitMetadataTask_Execute_Given_
     return Task.CompletedTask;
   }
 
-  [Proves(typeof(GitMetadataTask), nameof(GitMetadataTask.Execute))]
   public static Task InheritedGitDir_Should_Read_The_Working_Directory_Repository()
   {
     Environment.SetEnvironmentVariable("GIT_DIR", Path.Combine(OtherRepositoryDirectory, ".git"));
@@ -91,7 +89,6 @@ internal abstract class GitMetadataTask_Execute_Given_
 
   [Input("fi-FI")]
   [Input("ar-SA")]
-  [Proves(typeof(GitMetadataTask), nameof(GitMetadataTask.Execute))]
   public static Task NonInvariantCulture_Should_Format_Iso8601(string cultureName)
   {
     CultureInfo original = CultureInfo.CurrentCulture;
@@ -112,7 +109,6 @@ internal abstract class GitMetadataTask_Execute_Given_
     return Task.CompletedTask;
   }
 
-  [Proves(typeof(GitMetadataTask), nameof(GitMetadataTask.Execute))]
   public static Task NonRepositoryWorkingDirectory_Should_Clear_Both_Outputs()
   {
     // A reused task instance may carry metadata from an earlier run; the failure path must clear it.
