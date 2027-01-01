@@ -9,7 +9,7 @@ using System.Collections.Generic;
 internal static class GitRepositoryFixture
 {
   private const string FixedCommitTime = "2020-01-02T08:04:05+05:00";
-  internal const string ExpectedCommitDate = "2020-01-02T03:04:05";
+  internal const string ExpectedCommitDate = "2020-01-02T03:04:05Z";
 
   internal static async Task<string> CreateRepositoryAsync(string directory, string message)
   {

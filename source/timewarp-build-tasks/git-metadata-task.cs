@@ -11,7 +11,7 @@ using Microsoft.Build.Framework;
 /// </summary>
 public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
 {
-  private const string CommitDateFormat = "yyyy-MM-dd'T'HH:mm:ss";
+  private const string CommitDateFormat = "yyyy-MM-dd'T'HH:mm:ss'Z'";
 
   /// <summary>
   /// The directory git runs in. The props pass the consuming project's directory, so the metadata
@@ -27,7 +27,7 @@ public sealed class GitMetadataTask : Microsoft.Build.Utilities.Task
   public string CommitHash { get; set; } = string.Empty;
 
   /// <summary>
-  /// The commit date in ISO 8601 format (yyyy-MM-ddTHH:mm:ss), UTC.
+  /// The Git committer timestamp in UTC, formatted as ISO 8601 (yyyy-MM-ddTHH:mm:ssZ).
   /// </summary>
   [Output]
   public string CommitDate { get; set; } = string.Empty;

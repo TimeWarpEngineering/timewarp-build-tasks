@@ -88,6 +88,8 @@ To opt back in locally, set any of these properties independently in your projec
 </PropertyGroup>
 ```
 
+`CommitDate` records the Git committer timestamp in UTC. The trailing `Z` marks UTC, as in `2020-01-02T03:04:05Z`.
+
 If git cannot read the commit, the task logs warning `TWBT0002` and leaves both outputs empty. The build omits both metadata attributes.
 
 Access the metadata at runtime:
