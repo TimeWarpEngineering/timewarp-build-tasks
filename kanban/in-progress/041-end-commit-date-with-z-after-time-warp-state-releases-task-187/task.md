@@ -6,8 +6,8 @@ Wait for a TimeWarp.State release containing task 187 so its version dialog read
 
 ## Checklist
 
-- [ ] Verify the release includes timewarp-state task 187. Append a literal Z to GitMetadataTask.CommitDate and update its documentation.
-- [ ] Update fixture expectations to 2020-01-02T03:04:05Z and verify failures still leave both outputs empty.
+- [x] Verify the release includes timewarp-state task 187. Append a literal Z to GitMetadataTask.CommitDate and update its documentation.
+- [x] Update fixture expectations to 2020-01-02T03:04:05Z and verify failures still leave both outputs empty.
 
 ## Session
 
